@@ -31,13 +31,18 @@ function paint(s,index){
   const step=s.steps[index];
   if($('image').src!==s.image)$('image').src=s.image;
   $('image').style.objectFit=s.fit??'contain';$('image').alt=s.title;
-  $('chat').hidden=s.type!=='chat';$('caption').hidden=!step.text||s.type==='chat';
+  const conversation=s.type==='chat'?s.chat:s.phoneOverlay;
+  $('chat').hidden=!conversation;$('caption').hidden=!step.text||s.type==='chat';
   $('caption').className=step.style??'';$('speaker').textContent=step.speaker??'';$('line').textContent=step.text??'';
-  if(s.type==='chat'){
-    const rect=s.screen??{left:37.03,top:6.56,width:25.67,height:86.58};
+  $('caption').style.opacity='1';$('line').style.opacity='1';
+  $('evidence-source').hidden=!s.citation;
+  $('evidence-source').textContent=s.citation?.label??'';
+  $('evidence-source').href=s.citation?.url??'#';
+  if(conversation){
+    const rect=s.screen??conversation.screen??{left:37.03,top:6.56,width:25.67,height:86.58};
     for(const key of ['left','top','width','height'])$('chat').style[key]=rect[key]+'%';
-    $('clock').textContent=s.chat.time;$('messages').replaceChildren();
-    [...s.chat.history,...s.chat.beats.slice(0,index)].forEach(addMessage);
+    $('clock').textContent=conversation.time;$('messages').replaceChildren();
+    [...conversation.history,...(s.type==='chat'?conversation.beats.slice(0,index):[])].forEach(addMessage);
     $('messages').scrollTop=$('messages').scrollHeight;
   }
 }
@@ -45,13 +50,22 @@ function sceneDuration(s){return s.steps.reduce((n,step)=>n+step.duration,0);}
 function motion(s,t){
   const p=Math.max(0,Math.min(1,t/sceneDuration(s)));
   const mode=s.effects?.motion;
-  $('image').style.transform='scale('+(mode==='zoom-in'?1+0.12*p:mode==='zoom-out'?1.12-0.12*p:1)+')';
+  const amount=s.effects?.amount??.04;
+  $('image').style.transform='scale('+(mode==='zoom-in'?1+amount*p:mode==='zoom-out'?1+amount-amount*p:1)+')';
 }
 function updateEffects(){
   if(!scenes.length)return;
   const s=scene(),t=s.steps.slice(0,stepIndex).reduce((n,step)=>n+step.duration,0)+progress();
   motion(s,t);
-  if(effectOverlay){const d=Math.min(s.effects?.duration??0.6,sceneDuration(s));effectOverlay.style.opacity=String(Math.max(0,1-t/d));effectOverlay.hidden=t>=d;}
+  if(effectOverlay){const d=Math.min(s.effects?.duration??0.6,sceneDuration(s)),still=!playing&&!exportMode&&t===0;effectOverlay.style.opacity=String(still?0:Math.max(0,1-t/d));effectOverlay.hidden=still||t>=d;}
+  const step=s.steps[stepIndex],outro=Math.min(s.effects?.outro??0,sceneDuration(s));
+  const darkness=outro>0?Math.max(0,Math.min(1,(t-(sceneDuration(s)-outro))/outro)):0;
+  $('scene-outro').hidden=darkness===0;$('scene-outro').style.opacity=darkness;
+  if(step.style==='chapter-card'){
+    const fade=Math.min(.6,step.duration/2),p=progress();
+    $('caption').style.opacity=Math.min(1,Math.max(0,(step.duration-p)/fade));
+    $('line').style.opacity=!playing&&!exportMode&&p===0?1:Math.min(1,p/Math.min(.3,step.duration/2));
+  }
 }
 function cloneVisual(node){
   const copy=node.cloneNode(false),style=getComputedStyle(node);
@@ -68,13 +82,14 @@ function prepareEffects(){
   const overlay=document.createElement('div');overlay.className='effect-overlay';overlay.setAttribute('aria-hidden','true');
   if(s.effects.transition==='dissolve'&&sceneIndex>0){
     const previous=scenes[sceneIndex-1];paint(previous,previous.steps.length-1);motion(previous,sceneDuration(previous));
-    for(const id of ['image','chat','caption'])overlay.append(cloneVisual($(id)));
+    for(const id of ['image','chat','caption','evidence-source'])overlay.append(cloneVisual($(id)));
   }
   effectOverlay=overlay;$('stage').append(overlay);
 }
 function render(){
   const s=scene();prepareEffects();paint(s,stepIndex);
   $('scenes').value=sceneIndex;$('position').textContent=(sceneIndex+1)+' / '+scenes.length+' · '+(stepIndex+1)+' / '+s.steps.length;
+  $('stage-previous').disabled=sceneIndex===0&&stepIndex===0;
   editor?.selection();updateClock();schedule();
 }
 function move(index,step=0,offset=0){sceneIndex=index;stepIndex=step;elapsed=offset;anchor=performance.now();render();}
@@ -126,6 +141,7 @@ async function init(){
   $('scrubber').oninput=e=>seek(Number(e.target.value));
   $('speed').onchange=()=>{if(!Number.isFinite(Number($('speed').value))||Number($('speed').value)<.1||Number($('speed').value)>4)$('speed').value=1;setPlaying(false);};
   $('next').onclick=next;$('previous').onclick=previous;$('play').onclick=()=>setPlaying(!playing);
+  $('stage-next').onclick=next;$('stage-previous').onclick=previous;
   $('restart').onclick=()=>{setPlaying(false);move(0);};$('record').onclick=clean;
   $('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await $('screen').requestFullscreen();}catch(e){report(e);}};
   window.addEventListener('keydown',e=>{
@@ -141,7 +157,7 @@ async function init(){
     async applyProject(edit){setPlaying(false);applyEdit(project,await editor.prepareEdit(edit));$('chapters').value='all';sceneIndex=0;stepIndex=0;elapsed=0;rebuild();render();},
     async showFrame(key,step,offset=0){setPlaying(false);goto(key,step);elapsed=offset;updateEffects();await $('image').decode();await document.fonts.ready;await new Promise(requestAnimationFrame);},
     async showTime(t){seek(t);await $('image').decode();if(effectOverlay)await Promise.all([...effectOverlay.querySelectorAll('img')].map(i=>i.decode()));await document.fonts.ready;await new Promise(requestAnimationFrame);},
-    hasEffects:()=>allScenes(project).some(s=>s.effects&&(s.effects.transition!=='none'||s.effects.motion!=='none')),
+    hasEffects:()=>allScenes(project).some(s=>s.steps.some(step=>step.style==='chapter-card')||(s.effects&&(s.effects.transition!=='none'||s.effects.motion!=='none'||s.effects.outro>0))),
     importFile:file=>editor.importProject(file)
   };
   if(exportMode){$('chapters').value='all';selectChapter();$('controls').hidden=true;$('screen').classList.add('clean');}

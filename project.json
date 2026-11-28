@@ -77,6 +77,16 @@
       "enabled": true
     }
   ],
-  "revision": "feedback-20261128-v3",
-  "previousDefaults": "data/base-before-feedback-20261128.json"
+  "revision": "ending-order-20261128-v14",
+  "previousDefaults": "data/base-before-ending-order-20261128.json",
+  "previousDefaultsByRevision": {
+    "legacy": "data/base-before-feedback-20261128.json",
+    "feedback-20261128-v3": "data/base-before-user-merge-20261128.json",
+    "user-merged-20261128-v5": "data/base-before-editing-effects-20261128.json",
+    "editing-effects-20261128-v8": "data/base-before-ending-evidence-20261128.json",
+    "ending-evidence-20261128-v9": "data/base-before-friendship-20261128.json",
+    "friendship-scenes-20261128-v10": "data/base-before-user-final-20261128.json",
+    "user-final-zip-20261128-v12": "data/base-before-integer-timing-20261128.json",
+    "integer-timing-20261128-v13": "data/base-before-ending-order-20261128.json"
+  }
 }

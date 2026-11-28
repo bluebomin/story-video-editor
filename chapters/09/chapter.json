@@ -9,7 +9,8 @@
       "steps": [
         {
           "speaker": "",
-          "text": ""
+          "text": "",
+          "duration": 3
         }
       ],
       "image": "../../사진/가을 노을 속 공원 조깅-8.png"
@@ -21,10 +22,17 @@
       "steps": [
         {
           "speaker": "",
-          "text": ""
+          "text": "",
+          "duration": 3
         }
       ],
-      "image": "../../사진/겨울 도서관의 버건디 책갈피-9.png"
+      "image": "../../사진/겨울 도서관의 버건디 책갈피-9.png",
+      "effects": {
+        "transition": "none",
+        "duration": 0.6,
+        "motion": "none",
+        "outro": 0.6
+      }
     },
     {
       "id": "shot-48",
@@ -32,8 +40,15 @@
       "fit": "contain",
       "steps": [
         {
+          "text": "3월, 새 학기",
           "speaker": "",
-          "text": ""
+          "style": "chapter-card",
+          "duration": 2
+        },
+        {
+          "speaker": "",
+          "text": "올해는 친구 사귈 수 있을까?",
+          "duration": 3
         }
       ],
       "image": "../../사진/새 교실 문 앞의 멈춤-11.png"
@@ -44,9 +59,14 @@
       "fit": "contain",
       "steps": [
         {
-          "speaker": "소녀 (속마음)",
-          "text": "친구 사귈 수 있을거야. 설령 혼자여도 괜찮아.",
-          "duration": 6
+          "speaker": "",
+          "text": "사실 이제 난 혼자여도 괜찮아.",
+          "duration": 3
+        },
+        {
+          "text": "음, 창가 자리에 앉을까?",
+          "duration": 3,
+          "speaker": ""
         }
       ],
       "image": "../../사진/3월 새 학년 교실 풍경-10.png"
@@ -58,7 +78,8 @@
       "steps": [
         {
           "speaker": "",
-          "text": ""
+          "text": "",
+          "duration": 2
         }
       ],
       "image": "../../사진/새 교실의 창가 소녀와 빈자리-12.png"
@@ -69,23 +90,54 @@
       "fit": "contain",
       "steps": [
         {
-          "speaker": "",
-          "text": ""
+          "speaker": "친구",
+          "text": "안녕! 나 여기 앉아도 돼? ",
+          "duration": 3
         }
       ],
       "image": "../../사진/빈 옆자리를 가리키는 새 친구-13.png"
     },
     {
       "id": "shot-51",
-      "title": "두 사람이 나란히 앉음",
+      "title": "서로 마주보며 이야기하는 두 사람",
       "fit": "contain",
       "steps": [
         {
-          "speaker": "",
-          "text": ""
+          "speaker": "친구",
+          "text": "이따 급식 같이 먹자.",
+          "duration": 3
         }
       ],
-      "image": "../../사진/피드백수정-20261128/58_앞을_향해_나란히_앉은_두사람.png"
+      "image": "../../사진/피드백수정-20261128/58_서로_마주보며_이야기하는_두사람-v2.png",
+      "effects": {
+        "transition": "none",
+        "duration": 0.5,
+        "motion": "zoom-in",
+        "amount": 0.02
+      }
+    },
+    {
+      "id": "friendship-lunch",
+      "title": "친구와 함께 웃으며 먹는 급식",
+      "image": "../../사진/피드백수정-20261128/59_친구와_함께_웃으며_먹는_급식.png",
+      "fit": "contain",
+      "steps": [
+        {
+          "speaker": "친구",
+          "text": "주말에 뭐해? \n나랑 같이 도서관 가서 공부할래?",
+          "duration": 3
+        },
+        {
+          "text": "좋아!\n같이 저녁도 먹자.",
+          "duration": 3,
+          "speaker": ""
+        }
+      ],
+      "effects": {
+        "transition": "fade",
+        "duration": 0.4,
+        "motion": "none"
+      }
     }
   ]
 }

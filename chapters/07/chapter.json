@@ -9,10 +9,11 @@
       "steps": [
         {
           "speaker": "",
-          "text": ""
+          "text": "",
+          "duration": 4
         }
       ],
-      "image": "../../사진/수정본-20261126/32_AI대화에_몰입한_방과후.png"
+      "image": "../../사진/피드백수정-20261128/39_같은구도에서_휴대폰을_보며_웃다.png"
     },
     {
       "id": "shot-33",
@@ -21,7 +22,8 @@
       "steps": [
         {
           "speaker": "",
-          "text": ""
+          "text": "어라?",
+          "duration": 2
         }
       ],
       "image": "../../사진/수정본-20261126/33_휴대폰에서_고개를_들다.png"
@@ -33,7 +35,8 @@
       "steps": [
         {
           "speaker": "",
-          "text": ""
+          "text": "아무도 없네? 언제 다들 간 거지?",
+          "duration": 4
         }
       ],
       "image": "../../사진/수정본-20261126/34_아무도_없는_교실.png"
@@ -45,10 +48,17 @@
       "steps": [
         {
           "speaker": "",
-          "text": ""
+          "text": "현실에는 내 옆에 아무도 없구나. ",
+          "duration": 5
         }
       ],
-      "image": "../../사진/수정본-20261126/35_빈교실에서_느끼는_외로움.png"
+      "image": "../../사진/수정본-20261126/35_빈교실에서_느끼는_외로움.png",
+      "effects": {
+        "transition": "none",
+        "duration": 0.5,
+        "motion": "zoom-out",
+        "amount": 0.025
+      }
     },
     {
       "id": "shot-36",
@@ -56,8 +66,8 @@
       "fit": "contain",
       "steps": [
         {
-          "speaker": "소녀",
-          "text": "아직도 제 곁에는 아무도 없어요.",
+          "speaker": "",
+          "text": "엄마, 아직도 제 곁에는 아무도 없어요.",
           "duration": 5
         }
       ],
@@ -69,11 +79,22 @@
       "fit": "contain",
       "steps": [
         {
-          "speaker": "",
-          "text": ""
+          "speaker": "엄마",
+          "text": "엄마가 너한테 너무 무심했어. 미안하다. ",
+          "duration": 3
+        },
+        {
+          "text": "너를 믿고 지켜보려던 건데... ",
+          "duration": 3,
+          "speaker": "엄마"
         }
       ],
-      "image": "../../사진/수정본-20261126/37_소파에서_엄마의_포옹.png"
+      "image": "../../사진/수정본-20261126/37_소파에서_엄마의_포옹.png",
+      "effects": {
+        "transition": "fade",
+        "duration": 0.45,
+        "motion": "none"
+      }
     }
   ]
 }

@@ -1,5 +1,6 @@
 import {allScenes,sceneKey,snapshotProject,applyEdit,validateEdit,migrateEdit,clipPosition,formatTime} from './edit-model.mjs';
 import {packBundle,unpackBundle} from './bundle.mjs';
+import {setupVideoExport} from './video-recorder.mjs';
 const $ = id => document.getElementById(id);
 const STORAGE='story-cut-edit-v1';
 const message = text => { $('editor-status').textContent=text; };
@@ -29,20 +30,21 @@ export async function createEditor(api, {restore=true}={}) {
   const media=new Map(), blobs=new Map();
   const current=()=>api.current();
   const config=()=>snapshotProject(api.project,clips);
-  let previousDefaults;
+  const previousDefaults=new Map();
   function exposeBackup(edit) {
     const button=$('download-previous');button.hidden=false;
     button.onclick=()=>download(new Blob([JSON.stringify(edit,null,2)],{type:'application/json'}),'story-edit-before-feedback.json');
   }
   async function updateDraft(edit) {
     if(edit.revision===(api.project.revision??null))return edit;
-    if(!api.project.previousDefaults) return edit;
-    if(!previousDefaults) {
-      const response=await fetch(new URL('../'+api.project.previousDefaults,import.meta.url));
+    const baseline=api.project.previousDefaultsByRevision?.[edit.revision??'legacy']??api.project.previousDefaults;
+    if(!baseline) return edit;
+    if(!previousDefaults.has(baseline)) {
+      const response=await fetch(new URL('../'+baseline,import.meta.url));
       if(!response.ok)throw new Error('이전 대본 비교 파일을 읽지 못했습니다.');
-      previousDefaults=await response.json();
+      previousDefaults.set(baseline,await response.json());
     }
-    const result=migrateEdit(edit,api.project,previousDefaults);
+    const result=migrateEdit(edit,api.project,previousDefaults.get(baseline));
     try{localStorage.setItem(STORAGE+'-previous',JSON.stringify(edit));}catch{}
     if(result.conflicts.length)message('새 피드백 대본을 적용했습니다. 겹치는 장면은 새 대본을 사용하며, 이전 편집은 백업 JSON으로 받을 수 있습니다.');
     exposeBackup(edit);
@@ -133,7 +135,7 @@ export async function createEditor(api, {restore=true}={}) {
     }
   }
   $('apply-effects').onclick=guard(()=>{
-    const s=current().scene,effects={transition:$('effect-transition').value,duration:Number($('effect-duration').value),motion:$('effect-motion').value};
+    const s=current().scene,effects={...s.effects,transition:$('effect-transition').value,duration:Number($('effect-duration').value),motion:$('effect-motion').value};
     const edit=config();edit.scenes[sceneKey(s)].effects=effects;validateEdit(edit,api.project);
     api.pause();s.effects=effects;api.refresh();api.goto(sceneKey(s),0);persist();message('장면 효과를 적용했습니다. 처음부터 보기로 확인하세요.');
   });
@@ -252,6 +254,7 @@ export async function createEditor(api, {restore=true}={}) {
     }catch(e){message('자동 저장 복원 실패: '+e.message+' 기본 대본으로 열었습니다.');}
   }
   audioList();selection();$('save-state').textContent='이 브라우저에 자동 저장';
+  setupVideoExport(api,{config,blobs});
   return {
     selection,config,importProject,prepareEdit:updateDraft,retime:()=>{audioTimeline();sceneStrip();},
     audioState:()=>clips.map(c=>({id:c.id,ready:media.has(c.id),paused:media.get(c.id)?.audio.paused,currentTime:media.get(c.id)?.audio.currentTime})),

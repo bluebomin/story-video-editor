@@ -22,3 +22,7 @@ select { width:100%; padding:8px; background:#211b2b; color:#eee; border:1px sol
 .clean { cursor:none; }
 #screen:fullscreen { background:#000; }
 #error { position:absolute; inset:auto 5% 5%; background:#5b2335; padding:20px; font-size:1.5cqw; }
+#caption.evidence-card, #caption.closing-card { inset:0; width:100%; transform:none; border-radius:0; padding:8cqw; background:#000; display:flex; align-items:center; justify-content:center; font-family:"Batang","바탕",serif; font-size:3cqw; line-height:1.8; }
+#caption.evidence-card { padding-bottom:13cqw; font-size:2.8cqw; }
+#evidence-source { position:absolute; right:4%; bottom:4%; z-index:4; max-width:87%; text-align:right; white-space:pre-line; color:#b9b2bd; font:1.15cqw/1.65 sans-serif; text-decoration:none; }
+#evidence-source:hover { color:#eee; text-decoration:underline; }

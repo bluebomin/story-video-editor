@@ -22,7 +22,13 @@
         </div>
       </section>
       <div id="caption" hidden><strong id="speaker"></strong><p id="line"></p></div>
+      <a id="evidence-source" target="_blank" rel="noopener noreferrer" hidden></a>
       <p id="error" role="alert" hidden></p>
+      <div id="scene-outro" aria-hidden="true" hidden></div>
+      <nav id="stage-nav" aria-label="화면에서 대사 넘기기">
+        <button id="stage-previous" type="button" aria-label="화면 이전 대사" title="이전 대사 (←)">‹</button>
+        <button id="stage-next" type="button" aria-label="화면 다음 대사" title="다음 대사 (Enter / →)">›</button>
+      </nav>
     </div>
     <nav id="controls" aria-label="재생 조작">
       <div class="heading"><span>STORY PLAYER</span><span id="position"></span></div>
@@ -78,10 +84,25 @@
         <p class="editor-note">현재 영상 시간에 삽입됩니다. 시작·원본 사용 구간·음량을 초 단위로 바꾸세요. 재생 버튼으로 영상과 함께 들을 수 있습니다.</p>
         <div id="audio-clips"></div>
       </section>
-      <section class="editor-section export-help"><h3>03 / MP4 만들기</h3><p>프로젝트 ZIP을 내려받은 뒤 로컬 폴더의 <strong>영상 내보내기.cmd</strong>로 열면 자막·채팅·음악이 포함된 MP4가 만들어집니다.</p><button id="reset-edits">편집 초기화</button></section>
+      <section class="editor-section export-help"><h3>03 / 영상 저장</h3>
+        <label>저장 범위 <select id="video-scope"><option value="all">전체 영상</option><option value="chapter">현재 장면의 챕터</option></select></label>
+        <label>해상도 <select id="video-resolution"><option value="1280">HD · 1280 × 720</option><option value="1920">Full HD · 1920 × 1080</option></select></label>
+        <button id="export-video" type="button">영상 저장</button>
+        <p id="video-format"></p>
+        <p>장면 준비 후 영상 길이만큼 시간이 걸립니다. 저장 중에는 이 탭을 열어 두세요. 다른 탭으로 이동하면 잠시 멈춥니다.</p>
+        <details><summary>로컬에서 MP4 만들기</summary><p>프로젝트 ZIP을 저장한 뒤 <strong>영상 내보내기.cmd</strong>로 열면 MP4를 만들 수 있습니다.</p></details>
+        <button id="reset-edits">편집 초기화</button>
+      </section>
       <p id="editor-status" role="status" aria-live="polite"></p>
     </aside>
   </main>
   <script type="module" src="player/player.js"></script>
+  <dialog id="video-dialog" aria-labelledby="video-title">
+    <h2 id="video-title">영상 저장</h2>
+    <canvas id="video-canvas" aria-label="저장할 영상 미리보기"></canvas>
+    <progress id="video-progress" max="100" value="0" aria-label="영상 저장 진행률"></progress>
+    <p id="video-status" role="status" aria-live="polite"></p>
+    <div class="video-actions"><button id="cancel-video" type="button">취소</button><a id="video-download" hidden>영상 다시 다운로드</a><button id="close-video" type="button" hidden>닫기</button></div>
+  </dialog>
 </body>
 </html>

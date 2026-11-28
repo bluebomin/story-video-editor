@@ -13,8 +13,27 @@ export function snapshotProject(project, audio = []) {
     sceneKey(s), {steps:structuredClone(s.steps), ...(s.effects?{effects:structuredClone(s.effects)}:{}), ...(s.type === 'chat' ? {beats:structuredClone(s.chat.beats)} : {})}
   ])), audio:structuredClone(audio)};
 }
-// Preserve personal edits to unaffected scenes while accepting revised defaults.
-// Conflicting scenes keep the new reviewed version; the caller preserves a backup.
+// Merge at field level: reviewed timings/effects must not erase personal captions.
+function mergeReviewedValue(base,personal,reviewed,onConflict) {
+  const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+  if(same(personal,base)||same(personal,reviewed))return structuredClone(reviewed);
+  if(same(reviewed,base))return structuredClone(personal);
+  if(Array.isArray(base)&&Array.isArray(personal)&&Array.isArray(reviewed)){
+    if(reviewed[0]?.style==='chapter-card'&&reviewed.length===base.length+1&&personal.length===base.length)
+      return [structuredClone(reviewed[0]),...mergeReviewedValue(base,personal,reviewed.slice(1),onConflict)];
+    if(base.length===personal.length&&base.length===reviewed.length)
+      return reviewed.map((v,i)=>mergeReviewedValue(base[i],personal[i],v,onConflict));
+  }
+  if(base&&personal&&reviewed&&!Array.isArray(base)&&typeof base==='object'&&typeof personal==='object'&&typeof reviewed==='object'){
+    const result={};
+    for(const key of new Set([...Object.keys(base),...Object.keys(personal),...Object.keys(reviewed)])){
+      const value=mergeReviewedValue(base[key],personal[key],reviewed[key],onConflict);
+      if(value!==undefined)result[key]=value;
+    }
+    return result;
+  }
+  onConflict();return structuredClone(reviewed);
+}
 export function migrateEdit(edit, project, previous) {
   if(edit.revision===(project.revision??null))return {edit,conflicts:[]};
   if(edit?.version!==1||!edit.scenes||!Array.isArray(edit.audio))throw new Error('편집 파일 형식을 확인해 주세요.');
@@ -23,12 +42,25 @@ export function migrateEdit(edit, project, previous) {
     const old=previous?.scenes?.[key],next=current.scenes[key];
     if(!next){conflicts.push(key);continue;}
     if(JSON.stringify(value)===JSON.stringify(old))continue;
-    if(JSON.stringify(old)!==JSON.stringify(next)){conflicts.push(key);continue;}
-    scenes[key]=value;
+    if(JSON.stringify(old)!==JSON.stringify(next)){
+      let conflict=false;
+      const merged=mergeReviewedValue(old,value,next,()=>{conflict=true;});
+      if(conflict)conflicts.push(key);
+      if(JSON.stringify(merged)!==JSON.stringify(next))scenes[key]=merged;
+    }else scenes[key]=value;
   }
   const order=edit.order?current.order.map(c=>{
     const old=edit.order.find(o=>o.chapter===c.chapter)?.keys??[];
-    return {...c,keys:[...old.filter(k=>c.keys.includes(k)),...c.keys.filter(k=>!old.includes(k))]};
+    const base=previous?.order?.find(o=>o.chapter===c.chapter)?.keys;
+    const keys=JSON.stringify(old)===JSON.stringify(base)?[...c.keys]:old.filter(k=>c.keys.includes(k));
+    // Insert new scenes before their next known neighbour, rather than after the ending.
+    for(let i=0;i<c.keys.length;i++)if(!keys.includes(c.keys[i])){
+      const next=c.keys.slice(i+1).find(k=>keys.includes(k));
+      keys.splice(next===undefined?keys.length:keys.indexOf(next),0,c.keys[i]);
+    }
+    // Closing messages follow all evidence, including drafts already migrated in an older release.
+    const closing=new Set(allScenes(project).filter(s=>s.steps.some(step=>step.style==='closing-card')).map(sceneKey));
+    return {...c,keys:[...keys.filter(k=>!closing.has(k)),...keys.filter(k=>closing.has(k))]};
   }):undefined;
   const migrated={...edit,revision:project.revision??null,scenes,...(order?{order}:{})};
   validateEdit(migrated,project);
@@ -49,6 +81,8 @@ export function validateEdit(edit, project) {
     if(value.effects!==undefined) {
       const e=value.effects;
       if(!e||!['none','fade','dissolve'].includes(e.transition)||!['none','zoom-in','zoom-out'].includes(e.motion)||!Number.isFinite(e.duration)||e.duration<0.1||e.duration>5)throw new Error('효과 종류와 길이(0.1~5초)를 확인해 주세요.');
+      if(e.amount!==undefined&&(!Number.isFinite(e.amount)||e.amount<0||e.amount>.2))throw new Error('확대량은 0~0.2입니다.');
+      if(e.outro!==undefined&&(!Number.isFinite(e.outro)||e.outro<0||e.outro>5))throw new Error('암전 길이는 0~5초입니다.');
     }
     if (scene.type === 'chat'  && (!Array.isArray(value.beats) || value.beats.length+1 !== value.steps.length ||
       value.beats.some(b => !Array.isArray(b) || !['student','ai','date'].includes(b[0]) || typeof b[1] !== 'string'))) throw new Error('채팅 대사 형식 확인: ' + key);

@@ -9,7 +9,8 @@
       "steps": [
         {
           "speaker": "",
-          "text": ""
+          "text": "또 병원 가는 날이네....귀찮다.",
+          "duration": 2
         }
       ],
       "image": "../../사진/병원으로 향하는 소녀-1.png"
@@ -21,7 +22,8 @@
       "steps": [
         {
           "speaker": "",
-          "text": ""
+          "text": "",
+          "duration": 2
         }
       ],
       "image": "../../사진/조용한 대기실의 빈자리-2.png"
@@ -32,14 +34,14 @@
       "fit": "contain",
       "steps": [
         {
-          "speaker": "소녀",
-          "text": "음... 괜찮아요.",
-          "duration": 4
+          "speaker": "의사",
+          "text": "요즘은 어때요?",
+          "duration": 2
         },
         {
           "speaker": "",
-          "text": "",
-          "duration": 1
+          "text": "별일 없어요. 괜찮아요. ",
+          "duration": 3
         }
       ],
       "image": "../../사진/진료실의 조용한 상담-3.png"
@@ -51,7 +53,8 @@
       "steps": [
         {
           "speaker": "",
-          "text": ""
+          "text": "약은 필요없어, 이제. ",
+          "duration": 3
         }
       ],
       "image": "../../사진/수정본-20261126/26_미뤄둔_약국약봉투.png"
@@ -63,7 +66,8 @@
       "steps": [
         {
           "speaker": "",
-          "text": ""
+          "text": "",
+          "duration": 4
         }
       ],
       "image": "../../사진/휴대폰을 보며 걷는 소녀-5.png"
@@ -74,8 +78,14 @@
       "fit": "contain",
       "steps": [
         {
-          "speaker": "",
-          "text": ""
+          "speaker": "선생님",
+          "text": "뭔가 이상해.",
+          "duration": 2
+        },
+        {
+          "text": "표정은 밝아졌는데 말이야...",
+          "duration": 3,
+          "speaker": "선생님"
         }
       ],
       "image": "../../사진/떠나는 소녀를 바라보는 담임의 걱정-6.png"
@@ -87,7 +97,8 @@
       "steps": [
         {
           "speaker": "",
-          "text": ""
+          "text": "약이 언제 이렇게 많이 밀렸지?",
+          "duration": 3
         }
       ],
       "image": "../../사진/수정본-20261126/29_쌓인_미복용_약봉투.png"
@@ -99,7 +110,13 @@
       "steps": [
         {
           "speaker": "",
-          "text": ""
+          "text": "갑자기 다시 외로워지네.",
+          "duration": 2
+        },
+        {
+          "text": "뭐가 문제지?",
+          "duration": 2,
+          "speaker": ""
         }
       ],
       "image": "../../사진/문틈 너머, 밤늦은 채팅-8.png"
@@ -110,7 +127,14 @@
       "type": "chat",
       "source": "../../json/03-after-appointment.json",
       "steps": [],
-      "image": "../../design/phone-art.webp"
+      "image": "../../design/phone-art.webp",
+      "introDuration": 1,
+      "durations": [
+        3,
+        3,
+        8,
+        5
+      ]
     },
     {
       "id": "shot-31",
@@ -119,7 +143,8 @@
       "steps": [
         {
           "speaker": "",
-          "text": ""
+          "text": "어머, 약을 안 먹고 있었네?",
+          "duration": 3
         }
       ],
       "image": "../../사진/피드백수정-20261128/38_같은책상에서_약을_발견한_엄마.png"

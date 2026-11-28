@@ -105,7 +105,7 @@ def run():
             assert mobile.evaluate("document.documentElement.scrollWidth <= innerWidth")
             # A saved draft from the previous deployed defaults must not mask feedback.
             legacy = json.loads((ROOT / "data/base-before-feedback-20261128.json").read_text(encoding="utf-8"))
-            legacy["scenes"]["ch04/shot-18"]["steps"][0]["text"] = "preserved personal caption"
+            legacy["scenes"]["ch01/shot-01"]["steps"][0]["text"] = "preserved personal caption"
             legacy["scenes"]["ch02/shot-09"]["steps"][0]["text"] = "superseded father line"
             migrated_context = browser.new_context()
             migrated_context.add_init_script("localStorage.setItem('story-cut-edit-v1', " + json.dumps(json.dumps(legacy, ensure_ascii=False)) + ");")
@@ -113,7 +113,7 @@ def run():
             migrated.goto(url)
             migrated.wait_for_function("window.storyEditor")
             result = migrated.evaluate("window.storyEditor.config()")
-            assert result["scenes"]["ch04/shot-18"]["steps"][0]["text"] == "preserved personal caption"
+            assert result["scenes"]["ch01/shot-01"]["steps"][0]["text"] == "preserved personal caption"
             assert result["scenes"]["ch02/shot-09"]["steps"][0]["text"] == "요즘 정신과 가는 거 별일 아니야. 한 번 가볼래?"
             assert "ch01/intro-lunch-welcome" not in result["scenes"]
             assert len(result["scenes"]["ch01/intro-lunch-block"]["steps"]) == 1

@@ -25,11 +25,8 @@
 #messages { gap:4.6cqw; padding:4.2cqw 6cqw 6cqw; }
 .time-divider { color:#93888e; font-size:3.3cqw; }
 .bubble { font-size:4.65cqw; line-height:1.65; letter-spacing:0; padding:3cqw 3.6cqw; }
-.bubble::before { display:block; margin-bottom:1.6cqw; color:#aca095; font:400 2.9cqw 'Malgun Gothic',sans-serif; letter-spacing:.15cqw; }
 .student { background:#383039; color:#e8dfd8; border:.2cqw solid #a68d9d25; border-radius:1cqw .7cqw 1.2cqw .8cqw; }
-.student::before { content:'나'; }
 .ai { background:transparent; color:#ddd8cd; border:0; border-left:.3cqw solid #96857560; border-radius:0; padding-left:3.5cqw; }
-.ai::before { content:'ChatGPT'; }
 .composer { border:0; border-top:.2cqw solid #b6a79930; border-radius:0; background:transparent; color:#92868e; padding:3cqw 1cqw; font-family:inherit; }
 #send { background:#39313a; color:#d8cbc9; border-radius:.8cqw; font-size:4.1cqw; }
 #draft.typing { color:#e4ded3; }

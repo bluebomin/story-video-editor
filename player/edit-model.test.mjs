@@ -3,6 +3,20 @@ import assert from 'node:assert/strict';
 import {timeline,clipPosition,validateEdit,applyEdit,migrateEdit,snapshotProject} from './edit-model.mjs';
 import {packBundle,unpackBundle} from './bundle.mjs';
 const project=()=>({chapters:[{scenes:[{chapter:'a',id:'s',steps:[{text:'a',duration:2},{text:'b',duration:3}]}]}]});
+
+test('new evidence precedes closing cards in old and previously misordered drafts',()=>{
+  const p=project();
+  p.chapters[0].scenes.push({chapter:'a',id:'closing',steps:[{text:'last',duration:5,style:'closing-card'}]});
+  const previous=snapshotProject(p),draft=structuredClone(previous);
+  p.revision='new-evidence';
+  p.chapters[0].scenes.splice(1,0,{chapter:'a',id:'evidence',steps:[{text:'data',duration:5}]});
+  assert.deepEqual(migrateEdit(draft,p,previous).edit.order[0].keys,['a/s','a/evidence','a/closing']);
+  const oldBug=structuredClone(previous);oldBug.order[0].keys=['a/s','a/closing','a/evidence'];
+  oldBug.scenes['a/s'].steps[0].text='personal caption';
+  const fixed=migrateEdit(oldBug,p,previous).edit;
+  assert.deepEqual(fixed.order[0].keys,['a/s','a/evidence','a/closing']);
+  assert.equal(fixed.scenes['a/s'].steps[0].text,'personal caption');
+});
 test('timeline recalculates cumulative timings and trims audio with exclusive end',()=>{
   assert.deepEqual(timeline(project().chapters[0].scenes).map(f=>f.start),[0,2]);
   const clip={start:4,in:10,out:12};

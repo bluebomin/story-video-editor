@@ -9,9 +9,9 @@ test('existing chapters, scenes, and image files survive migration',async () => 
   const project = await loadProject(root,read);
   assert.equal(project.chapters.length,10);
   const scenes = project.chapters.flatMap(c=>c.scenes);
-  assert.equal(scenes.length,59);
+  assert.equal(scenes.length,65);
   assert.equal(scenes.filter(s=>s.type==='chat').length,3);
-  assert.equal(scenes[0].steps[0].duration,8);
+  assert.equal(scenes[0].steps[0].duration,6);
   await Promise.all(scenes.map(s=>access(new URL(s.image))));
 });
 

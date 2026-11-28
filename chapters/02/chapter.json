@@ -9,8 +9,8 @@
       "steps": [
         {
           "speaker": "엄마",
-          "text": "학교는 어때? 친구들이랑 잘 지내?",
-          "duration": 3
+          "text": "",
+          "duration": 4
         }
       ],
       "image": "../../사진/부모의 대화, 딸의 침묵-1.png"
@@ -22,18 +22,18 @@
       "steps": [
         {
           "speaker": "",
-          "text": "",
-          "duration": 1
-        },
-        {
-          "speaker": "소녀",
-          "text": "그냥…",
+          "text": "엄마, 아빠... 드릴 말씀이 있어요. ",
           "duration": 3
         },
         {
-          "speaker": "소녀",
-          "text": "나, 학교 가기가 무서워.",
-          "duration": 4
+          "speaker": "",
+          "text": "사실... ",
+          "duration": 2
+        },
+        {
+          "speaker": "",
+          "text": "저 요즘 학교 가는 게 너무 무서워요. ",
+          "duration": 3
         }
       ],
       "image": "../../사진/저녁 식탁에서 망설이는 소녀-2.png"
@@ -45,7 +45,8 @@
       "steps": [
         {
           "speaker": "",
-          "text": ""
+          "text": "저번에도 말씀드렸지만 친구들이 저를 따돌리는 것 같아요. 착각이 아니에요. ",
+          "duration": 6
         }
       ],
       "image": "../../사진/저녁 식탁의 숨 가쁜 고백-3.png"
@@ -58,7 +59,7 @@
         {
           "speaker": "아빠",
           "text": "요즘 정신과 가는 거 별일 아니야. 한 번 가볼래?",
-          "duration": 6
+          "duration": 4
         }
       ],
       "image": "../../사진/젓가락을 내려놓은 아빠-4.png"
@@ -69,8 +70,9 @@
       "fit": "contain",
       "steps": [
         {
-          "speaker": "",
-          "text": ""
+          "speaker": "엄마",
+          "text": "그래, 집 앞에 병원 있잖니. 한번 가보렴. ",
+          "duration": 4
         }
       ],
       "image": "../../사진/엄마의 가벼운 위로-5.png"

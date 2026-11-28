@@ -69,3 +69,25 @@ select { min-width:0; max-width:100%; }
 #stage { overflow:hidden; }
 .effect-overlay { position:absolute; inset:0; pointer-events:none; z-index:5; overflow:hidden; background:#08070b; }
 .effect-overlay #caption,.effect-overlay .effect-caption { position:absolute; }
+#stage-nav { position:absolute; inset:0; z-index:10; pointer-events:none; }
+#stage-nav button { position:absolute; top:50%; transform:translateY(-50%); display:grid; place-items:center; width:clamp(36px,4vw,52px); height:clamp(44px,5vw,64px); padding:0 0 5px; border:1px solid #e6d5df55; border-radius:12px; background:#1b1425b8; color:#fff5e9; font:400 44px/1 Georgia,serif; cursor:pointer; pointer-events:auto; box-shadow:0 2px 12px #0003; }
+#stage-nav button:hover { background:#453149e8; border-color:#ecd3b6; }
+#stage-nav button:focus-visible { outline:3px solid #edcaa5; outline-offset:3px; }
+#stage-nav button:disabled { opacity:.25; cursor:default; }
+#stage-previous { left:1.4%; }
+#stage-next { right:1.4%; }
+.clean #stage-nav { display:none; }
+#scene-outro { position:absolute; inset:0; background:#08070b; z-index:6; pointer-events:none; }
+#caption.chapter-card { inset:0; transform:none; width:100%; background:#08070b; border-radius:0; padding:8cqw; display:flex; align-items:center; justify-content:center; z-index:4; color:#e7d8c4; font-family:Batang,'바탕',serif; font-size:3.3cqw; letter-spacing:.3cqw; }
+#caption.chapter-card #speaker { display:none; }
+#export-video { width:100%; margin-top:14px; padding:12px; color:#fff; background:#63446f; border:1px solid #a285aa; border-radius:6px; font-size:15px; cursor:pointer; }
+#export-video:disabled { opacity:.5; cursor:not-allowed; }
+.export-help label { display:block; margin:12px 0; }
+#video-dialog { width:min(800px,92vw); max-height:92dvh; overflow:auto; background:#19131f; color:#eee8f3; border:1px solid #6d587e; border-radius:12px; padding:24px; }
+#video-dialog::backdrop { background:#050308dd; }
+#video-dialog h2 { margin-top:0; }
+#video-canvas { display:block; width:100%; aspect-ratio:16/9; background:#08070b; }
+#video-progress { width:100%; margin-top:18px; accent-color:#be9bcb; }
+#video-status { min-height:2.8em; line-height:1.5; }
+.video-actions { display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+.video-actions button,.video-actions a { background:#382a46; color:#eee; border:1px solid #6d587e; padding:9px 16px; border-radius:6px; text-decoration:none; cursor:pointer; }

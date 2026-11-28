@@ -9,7 +9,8 @@
       "steps": [
         {
           "speaker": "",
-          "text": ""
+          "text": "푸딩 두 개 받았다!",
+          "duration": 3
         }
       ],
       "image": "../../사진/급식실 창가의 작은 미소-4.png"
@@ -21,7 +22,8 @@
       "steps": [
         {
           "speaker": "",
-          "text": ""
+          "text": "이따가 친구한테 말해야지.",
+          "duration": 3
         }
       ],
       "image": "../../사진/두 개의 푸딩과 급식 트레이-5.png"
@@ -32,7 +34,13 @@
       "type": "chat",
       "source": "../../json/02-ai-remembers.json",
       "steps": [],
-      "image": "../../design/phone-art.webp"
+      "image": "../../design/phone-art.webp",
+      "introDuration": 1,
+      "durations": [
+        3,
+        4,
+        3
+      ]
     },
     {
       "id": "shot-21",
@@ -41,7 +49,8 @@
       "steps": [
         {
           "speaker": "",
-          "text": ""
+          "text": "",
+          "duration": 2
         }
       ],
       "image": "../../사진/수정본-20261126/21_의자에_앉아_휴대폰.png"
@@ -53,7 +62,8 @@
       "steps": [
         {
           "speaker": "",
-          "text": ""
+          "text": "",
+          "duration": 3
         }
       ],
       "image": "../../사진/복도 창가의 조용한 메시지-7.png"

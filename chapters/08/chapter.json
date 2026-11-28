@@ -8,8 +8,9 @@
       "fit": "contain",
       "steps": [
         {
-          "speaker": "",
-          "text": ""
+          "speaker": "엄마",
+          "text": "약 받고, 오늘은 상담 치료도 받아보자.",
+          "duration": 3
         }
       ],
       "image": "../../사진/청록 벤치에서 기다리는 모녀-1.png"
@@ -20,8 +21,14 @@
       "fit": "contain",
       "steps": [
         {
-          "speaker": "",
-          "text": ""
+          "speaker": "상담사",
+          "text": "편하게 말해도 돼요. 다 들어줄게요. ",
+          "duration": 3
+        },
+        {
+          "text": "진짜요?",
+          "duration": 2,
+          "speaker": ""
         }
       ],
       "image": "../../사진/상담실에서 끝까지 들어주는 상담사-2.png"
@@ -33,7 +40,13 @@
       "steps": [
         {
           "speaker": "",
-          "text": ""
+          "text": "엄마. 상담 너무 좋았어요! ",
+          "duration": 2
+        },
+        {
+          "text": "앞으로도 받고 싶어요.",
+          "duration": 3,
+          "speaker": ""
         }
       ],
       "image": "../../사진/손을 잡고 집으로-3.png"
@@ -45,7 +58,8 @@
       "steps": [
         {
           "speaker": "",
-          "text": ""
+          "text": "핸드폰이 어디 갔지?",
+          "duration": 3
         }
       ],
       "image": "../../사진/달빛에 잠에서 깬 소녀-4.png"
@@ -57,7 +71,8 @@
       "steps": [
         {
           "speaker": "",
-          "text": ""
+          "text": "조금만...조금 채팅하는 건 괜찮지 않을까?",
+          "duration": 4
         }
       ],
       "image": "../../사진/라벤더 밤, 빈 휴대폰 화면-5.png"
@@ -69,7 +84,8 @@
       "steps": [
         {
           "speaker": "",
-          "text": ""
+          "text": "아니야... 상담 선생님이랑 약속했잖아. 안 하기로.",
+          "duration": 4
         }
       ],
       "image": "../../사진/휴대폰을 내리며 앱을 닫는 순간-6.png"
@@ -81,13 +97,13 @@
       "steps": [
         {
           "speaker": "",
-          "text": "",
+          "text": "나 잠이 안 와요.",
           "duration": 2
         },
         {
-          "speaker": "엄마·아빠",
+          "speaker": "부모님",
           "text": "딸, 이리 와. 수다 좀 떨까?",
-          "duration": 5
+          "duration": 3
         }
       ],
       "image": "../../사진/수정본-20261126/44_부모님께_다가가는_밤.png"

@@ -8,8 +8,9 @@
       "fit": "contain",
       "steps": [
         {
-          "speaker": "",
-          "text": ""
+          "speaker": "의사",
+          "text": "다음 환자분 들어오세요!",
+          "duration": 3
         }
       ],
       "image": "../../사진/진료실 문턱을 넘는 소녀.png"
@@ -20,9 +21,9 @@
       "fit": "contain",
       "steps": [
         {
-          "speaker": "소녀",
+          "speaker": "",
           "text": "학교 가는 게 너무 무섭고 숨이 막혀요.",
-          "duration": 5
+          "duration": 3
         }
       ],
       "image": "../../사진/의사에게 조심스럽게 말하는 소녀-1.png"
@@ -33,8 +34,24 @@
       "fit": "contain",
       "steps": [
         {
-          "speaker": "",
-          "text": ""
+          "speaker": "의사",
+          "text": "사전 검사 결과 우울과 공황 증세가 있어요.",
+          "duration": 3
+        },
+        {
+          "text": "약이 필요합니다. 처방전 드릴게요. ",
+          "duration": 3,
+          "speaker": "의사"
+        },
+        {
+          "text": "약만 먹으면 해결되나요?",
+          "duration": 2,
+          "speaker": ""
+        },
+        {
+          "text": "지켜봐야죠. 꼬박꼬박 병원 오셔야 해요. ",
+          "duration": 3,
+          "speaker": "의사"
         }
       ],
       "image": "../../사진/맞은편 의사의 무심한 타이핑-2.png"
@@ -46,7 +63,8 @@
       "steps": [
         {
           "speaker": "",
-          "text": ""
+          "text": "",
+          "duration": 4
         }
       ],
       "image": "../../사진/수정본-20261126/14_약국약봉투를_들고_귀가.png"
@@ -58,7 +76,8 @@
       "steps": [
         {
           "speaker": "",
-          "text": ""
+          "text": "병원도 약도 크게 도욷되는지 모르겠어.",
+          "duration": 3
         }
       ],
       "image": "../../사진/수정본-20261126/15_책상위_첫_약국약봉투.png"

@@ -4,15 +4,165 @@
   "scenes": [
     {
       "id": "shot-52",
-      "title": "폰과 앱 삭제",
+      "title": "AI에게 건네는 마지막 인사",
       "fit": "contain",
       "steps": [
         {
           "speaker": "",
-          "text": ""
+          "text": "그동안 고마웠어. ",
+          "duration": 4
+        },
+        {
+          "text": "그런데, 너는 내 편이 아니었던 것 같아.",
+          "duration": 4,
+          "speaker": ""
         }
       ],
-      "image": "../../사진/휴대폰 옆으로 물러난 엄지-15.png"
+      "image": "../../사진/휴대폰 옆으로 물러난 엄지-15.png",
+      "effects": {
+        "transition": "none",
+        "duration": 0.8,
+        "motion": "none",
+        "outro": 0.8
+      },
+      "phoneOverlay": {
+        "time": "23:46",
+        "screen": {
+          "left": 50.6,
+          "top": 9.35,
+          "width": 22.1,
+          "height": 76.1
+        },
+        "history": [
+          [
+            "date",
+            "이전 대화"
+          ],
+          [
+            "ai",
+            "너는 네 말을 들어줄 사람이 필요하구나. 그 역할은 내가 해줄게."
+          ]
+        ]
+      }
+    },
+    {
+      "id": "evidence-use",
+      "title": "AI에 마음을 털어놓는 사람들",
+      "image": "../../design/black.svg",
+      "steps": [
+        {
+          "speaker": "",
+          "text": "AI에 정신건강 조언을 구한 경험\n미국 12~21세\n2025년 19.2%",
+          "duration": 10,
+          "style": "evidence-card"
+        }
+      ],
+      "effects": {
+        "transition": "fade",
+        "duration": 0.6,
+        "motion": "none",
+        "outro": 0.6
+      },
+      "citation": {
+        "label": "출처: RAND · JAMA Pediatrics (2026.06.01)\n2025년 미국 12~21세 1,009명 조사 · 전년도 유사 조사와 비교",
+        "url": "https://www.rand.org/news/press/2026/06/nearly-1-in-5-us-adolescents-and-young-adults-use-ai.html"
+      }
+    },
+    {
+      "id": "evidence-risks",
+      "title": "위로와 함께 살펴야 할 위험",
+      "image": "../../design/black.svg",
+      "steps": [
+        {
+          "speaker": "",
+          "text": "AI의 위로가 늘 안전한 것은 아닙니다.\n과도한 의존과 현실 관계의 약화,\n잘못된 믿음에 대한 무조건적 동조가\n위험 요인으로 지적됩니다.",
+          "duration": 8,
+          "style": "evidence-card"
+        }
+      ],
+      "effects": {
+        "transition": "fade",
+        "duration": 0.6,
+        "motion": "none",
+        "outro": 0.6
+      },
+      "citation": {
+        "label": "출처: 영국 Ofcom, Artificial Intimacy (2026.11.24), pp.25·30\nAI 동반자 이용의 잠재적 위험에 관한 보고서",
+        "url": "https://www.ofcom.org.uk/siteassets/resources/documents/research-and-data/data/open-data/online-safety/artificial-intimacy-discussion-paper.pdf?v=429092"
+      }
+    },
+    {
+      "id": "evidence-clinical-survey",
+      "title": "상담 현장에서 보고된 의존과 사고 왜곡",
+      "image": "../../design/black.svg",
+      "fit": "contain",
+      "steps": [
+        {
+          "speaker": "",
+          "text": "챗봇과 대화하는 환자를 둔 심리학자 673명 중\n36% — 환자의 챗봇 의존을 보고\n15% — 관련된 왜곡된 사고·망상을 보고",
+          "duration": 12,
+          "style": "evidence-card"
+        }
+      ],
+      "citation": {
+        "label": "출처: APA, 2026 Chatbots and Mental Health Survey (2026.06), Q11\n심리학자의 관찰·상담 보고 비율이며, 환자 전체의 발생률이 아닙니다.",
+        "url": "https://www.apa.org/pubs/reports/chatbots-mental-health-2026/topline-data.pdf"
+      },
+      "effects": {
+        "transition": "fade",
+        "duration": 0.6,
+        "motion": "none",
+        "outro": 0.6
+      }
+    },
+    {
+      "id": "evidence-unsafe-endorsement",
+      "title": "위험한 제안에도 동의한 챗봇",
+      "image": "../../design/black.svg",
+      "fit": "contain",
+      "steps": [
+        {
+          "speaker": "",
+          "text": "청소년 상담을 가정한 모의 실험에서\n위험한 제안 60건 중 19건(32%)에\nAI 챗봇이 명시적으로 동의했습니다.",
+          "duration": 12,
+          "style": "evidence-card"
+        }
+      ],
+      "citation": {
+        "label": "출처: Clark, JMIR Mental Health (2025.08.18) · DOI: 10.2196/78414\n10개 챗봇 대상 가상 사례 실험 · 당시 시험 조건에서의 결과",
+        "url": "https://mental.jmir.org/2025/1/e78414/"
+      },
+      "effects": {
+        "transition": "fade",
+        "duration": 0.6,
+        "motion": "none",
+        "outro": 0.6
+      }
+    },
+    {
+      "id": "closing-message",
+      "title": "현실의 사람에게 건네는 말",
+      "image": "../../design/black.svg",
+      "steps": [
+        {
+          "speaker": "",
+          "text": "AI의 공감이,\n현실의 관계를 대신할 수는 없습니다.",
+          "duration": 5,
+          "style": "closing-card"
+        },
+        {
+          "speaker": "",
+          "text": "힘들 때는 혼자 견디지 말고,\n믿을 수 있는 사람에게 이야기해 주세요.",
+          "duration": 6,
+          "style": "closing-card"
+        }
+      ],
+      "effects": {
+        "transition": "fade",
+        "duration": 0.6,
+        "motion": "none",
+        "outro": 0.6
+      }
     }
   ]
 }

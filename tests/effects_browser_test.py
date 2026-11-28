@@ -54,7 +54,8 @@ try:
         (ROOT/'exports/effects-test.json').write_text(json.dumps(restored,ensure_ascii=False),encoding='utf-8')
         page.evaluate('edit=>storyEditor.applyProject(edit)',restored)
         page.evaluate('()=>storyEditor.showTime(0)')
-        assert float(page.locator('.effect-overlay').evaluate('(e)=>e.style.opacity'))==1
+        # A paused first frame stays visible for editing; export mode uses the full fade.
+        assert page.locator('.effect-overlay').is_hidden()
         page.evaluate('()=>storyEditor.showTime(0.4)')
         assert abs(float(page.locator('.effect-overlay').evaluate('(e)=>e.style.opacity'))-.5)<.001
         page.set_viewport_size({'width':390,'height':844})

@@ -23,7 +23,7 @@ export async function loadProject(projectURL, read) {
       if (s.type === 'chat') {
         result.chat = s.source ? await read(new URL(s.source,file)) : s.chat;
         if (!Array.isArray(result.chat?.beats) || !Array.isArray(result.chat?.history)) throw new Error('채팅 형식 확인: ' + s.id);
-        result.steps = [{duration:1}, ...result.chat.beats.map((_,i) => ({duration:s.durations?.[i] ?? defaults.chatDuration}))];
+        result.steps = [{duration:s.introDuration??1}, ...result.chat.beats.map((_,i) => ({duration:s.durations?.[i] ?? defaults.chatDuration}))];
       } else {
         result.steps = (s.steps ?? ['']).map(step => typeof step === 'string' ? {text:step} : {...step});
       }
