@@ -40,7 +40,7 @@ def run():
             errors = []
             page.on("pageerror", lambda e: errors.append(str(e)))
             url = f"http://127.0.0.1:{server.server_port}"
-            page.goto(url)
+            page.goto(url, wait_until="domcontentloaded")
             page.wait_for_function("window.storyEditor")
             page.locator("#scenes").select_option("1")
             page.locator("#edit-text").fill("편집 테스트 자막")
@@ -95,7 +95,7 @@ def run():
             # A clean browser context imports both settings and actual media.
             other = browser.new_context(viewport={"width": 390, "height": 844})
             mobile = other.new_page()
-            mobile.goto(url)
+            mobile.goto(url, wait_until="domcontentloaded")
             mobile.wait_for_function("window.storyEditor")
             mobile.locator("#import-project").set_input_files(str(bundle))
             mobile.wait_for_function("window.storyEditor.config().audio.length === 1")
@@ -110,7 +110,7 @@ def run():
             migrated_context = browser.new_context()
             migrated_context.add_init_script("localStorage.setItem('story-cut-edit-v1', " + json.dumps(json.dumps(legacy, ensure_ascii=False)) + ");")
             migrated = migrated_context.new_page()
-            migrated.goto(url)
+            migrated.goto(url, wait_until="domcontentloaded")
             migrated.wait_for_function("window.storyEditor")
             result = migrated.evaluate("window.storyEditor.config()")
             assert result["scenes"]["ch01/shot-01"]["steps"][0]["text"] == "preserved personal caption"

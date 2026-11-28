@@ -89,5 +89,7 @@ select { min-width:0; max-width:100%; }
 #video-canvas { display:block; width:100%; aspect-ratio:16/9; background:#08070b; }
 #video-progress { width:100%; margin-top:18px; accent-color:#be9bcb; }
 #video-status { min-height:2.8em; line-height:1.5; }
+#draft-state { padding:10px; border:1px solid #584568; color:#bfcdbd; font-size:12px; line-height:1.6; }
+#draft-state[data-personal="true"] { border-color:#a07e52; color:#ead0a9; }
 .video-actions { display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
 .video-actions button,.video-actions a { background:#382a46; color:#eee; border:1px solid #6d587e; padding:9px 16px; border-radius:6px; text-decoration:none; cursor:pointer; }

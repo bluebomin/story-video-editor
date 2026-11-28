@@ -1,0 +1,14 @@
+{
+  "name": "최종본1",
+  "revision": "final1-sync-20261128-v19",
+  "contentVersion": "2026-11-28 23:24",
+  "sceneCount": 66,
+  "duration": 381,
+  "source": "story-project (3).zip",
+  "sourceSha256": "099f3714f746a799eb47f38646f48bf767afe1cb5f41415b52f7e5c713f919fb",
+  "editorSha256": "1d36d16bd827bd04c5766c1370b3779a6d65eaddc90428d96dc24f4fc823fb6a",
+  "imageRevisions": {
+    "walk-home-alone": "walk-proportions-v2",
+    "shot-06": "dinner-facing-v2"
+  }
+}

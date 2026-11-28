@@ -10,11 +10,16 @@
         {
           "speaker": "",
           "text": "그동안 고마웠어. ",
-          "duration": 4
+          "duration": 2
         },
         {
-          "text": "그런데, 너는 내 편이 아니었던 것 같아.",
-          "duration": 4,
+          "text": "나는 네가 내 편이라고 생각했거든.",
+          "duration": 2.5,
+          "speaker": ""
+        },
+        {
+          "text": "그런데, 아니었던 것 같아.",
+          "duration": 2.5,
           "speaker": ""
         }
       ],

@@ -1,5 +1,5 @@
 from pathlib import Path
-import sys,threading
+import sys,threading,json
 from functools import partial
 from http.server import ThreadingHTTPServer
 sys.path.insert(0,str(Path.cwd()))
@@ -20,8 +20,8 @@ try:
    assert page.locator('#evidence-source').is_visible()==(key!='closing-message')
    page.screenshot(path='previews/'+key+'.png')
   frames=page.evaluate('window.storyEditor.frames()')
-  assert frames[-1]['start']+frames[-1]['duration']==376.5
+  assert frames[-1]['start']+frames[-1]['duration']==json.loads(Path('shared-state.json').read_text(encoding='utf-8'))['duration']
   b.close()
- print('PASS: ending phone, evidence citations, closing cards and 376.5s duration')
+ print('PASS: ending phone, evidence citations, closing cards and shared duration')
 finally:s.shutdown();s.server_close()
 

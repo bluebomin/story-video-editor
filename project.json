@@ -77,8 +77,8 @@
       "enabled": true
     }
   ],
-  "revision": "final1-20261128-v17",
-  "previousDefaults": "data/base-before-final1-20261128.json",
+  "revision": "final1-sync-20261128-v19",
+  "previousDefaults": "data/base-before-final1-sync-20261128-v19.json",
   "previousDefaultsByRevision": {
     "legacy": "data/base-before-feedback-20261128.json",
     "feedback-20261128-v3": "data/base-before-user-merge-20261128.json",
@@ -89,7 +89,9 @@
     "user-final-zip-20261128-v12": "data/base-before-integer-timing-20261128.json",
     "integer-timing-20261128-v13": "data/base-before-ending-order-20261128.json",
     "ending-order-20261128-v14": "data/base-before-group-walk-20261128.json",
-    "group-walk-20261128-v16": "data/base-before-final1-20261128.json"
+    "group-walk-20261128-v16": "data/base-before-final1-20261128.json",
+    "final1-20261128-v17": "data/base-before-final1-sync-20261128-v19.json"
   },
-  "release": "최종본1"
+  "release": "최종본1",
+  "contentVersion": "2026-11-28 23:24"
 }

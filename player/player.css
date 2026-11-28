@@ -13,7 +13,7 @@ body { background:#100e16; color:#eee8f3; overflow:auto; }
 #speed { width:60px; padding:6px; background:#211b2b; color:#fff; border:1px solid #493b59; }
 #controls { width:min(100%,1100px); padding:18px 24px; font-size:13px; color:#b9adca; }
 .heading { display:flex; justify-content:space-between; letter-spacing:.12em; margin-bottom:10px; }
-#project-release { color:#e0c5a9; margin-left:8px; letter-spacing:0; }
+#project-release { display:block; color:#e0c5a9; margin-top:4px; letter-spacing:0; }
 select { width:100%; padding:8px; background:#211b2b; color:#eee; border:1px solid #493b59; border-radius:6px; }
 .buttons { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
 .buttons button { background:#30253e; color:#fff; border:1px solid #584369; border-radius:6px; padding:8px 14px; }

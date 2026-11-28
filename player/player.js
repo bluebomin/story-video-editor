@@ -131,7 +131,7 @@ function goto(key,step){
 async function init(){
   project=await loadProject(new URL('../project.json',import.meta.url),async url=>{const r=await fetch(url,{cache:'no-store'});if(!r.ok)throw new Error('파일 로드 실패: '+url);return r.json();});
   document.title=project.title+' · Story Cut'+(project.release?' · '+project.release:'');
-  $('project-release').textContent=project.release??'';
+  $('project-release').textContent=[project.release,project.contentVersion].filter(Boolean).join(' · ');
   for(const c of project.chapters){const opt=document.createElement('option');opt.value=c.id;opt.textContent=c.id+' · '+c.title;$('chapters').append(opt);}
   const cap=project.caption??{};
   for(const [key,fallback] of [['fontSize',2.1],['bottom',6],['width',80]])$('stage').style.setProperty('--caption-'+key,(cap[key]??fallback)+(key==='fontSize'?'cqw':'%'));

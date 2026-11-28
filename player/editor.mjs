@@ -30,6 +30,14 @@ export async function createEditor(api, {restore=true}={}) {
   const media=new Map(), blobs=new Map();
   const current=()=>api.current();
   const config=()=>snapshotProject(api.project,clips);
+  const signature=v=>JSON.stringify(v,(_,x)=>x&&typeof x==='object'&&!Array.isArray(x)?Object.fromEntries(Object.keys(x).sort().map(k=>[k,x[k]])):x);
+  const sharedSignature=signature(config());
+  function updateSaveState(){
+    const personal=signature(config())!==sharedSignature;
+    $('save-state').textContent=!persistOK?'ZIP 저장 필요':personal?'개인 편집 · 이 브라우저에 저장됨':'공유 기준본과 동일';
+    $('draft-state').textContent=personal?'개인 편집본입니다. 이 브라우저에만 저장되며 공유 기준본에는 아직 반영되지 않았습니다.':'공유 기준본과 같은 내용입니다. 로컬과 배포 사이트가 같은 기준본을 사용합니다.';
+    $('draft-state').dataset.personal=String(personal);
+  }
   const previousDefaults=new Map();
   function exposeBackup(edit) {
     const button=$('download-previous');button.hidden=false;
@@ -53,7 +61,7 @@ export async function createEditor(api, {restore=true}={}) {
   function persist() {
     try {localStorage.setItem(STORAGE,JSON.stringify(config()));persistOK=true;}
     catch {persistOK=false;message('브라우저 저장 공간이 부족합니다. 프로젝트 ZIP으로 저장해 주세요.');}
-    $('save-state').textContent=persistOK?'이 브라우저에 저장됨':'ZIP 저장 필요';
+    updateSaveState();
   }
   function release(id) {
     const item=media.get(id);
@@ -223,7 +231,7 @@ export async function createEditor(api, {restore=true}={}) {
       const blob=blobs.get(c.file);if(!blob)throw new Error('음악 파일이 없습니다: '+c.name+'. 같은 파일을 다시 추가해 주세요.');
       entries.push([c.file,blob]);
     }
-    download(await packBundle(entries),'story-project.zip');message('음악과 편집 설정을 ZIP으로 저장했습니다.');
+    download(await packBundle(entries),'story-project.zip');message('ZIP으로 저장했습니다. 공유 기준본에 반영하려면 이 파일을 전달해 주세요.');
   });
   async function importProject(file) {
     api.pause();
@@ -253,10 +261,10 @@ export async function createEditor(api, {restore=true}={}) {
       if(saved){const edit=await updateDraft(JSON.parse(saved));applyEdit(api.project,edit);clips=edit.audio;await loadMedia();}
     }catch(e){message('자동 저장 복원 실패: '+e.message+' 기본 대본으로 열었습니다.');}
   }
-  audioList();selection();$('save-state').textContent='이 브라우저에 자동 저장';
+  audioList();selection();updateSaveState();
   setupVideoExport(api,{config,blobs});
   return {
-    selection,config,importProject,prepareEdit:updateDraft,retime:()=>{audioTimeline();sceneStrip();},
+    selection,config,importProject,prepareEdit:updateDraft,retime:()=>{audioTimeline();sceneStrip();updateSaveState();},
     audioState:()=>clips.map(c=>({id:c.id,ready:media.has(c.id),paused:media.get(c.id)?.audio.paused,currentTime:media.get(c.id)?.audio.currentTime})),
     sync(time,playing,speed) {
       for(const clip of clips) {

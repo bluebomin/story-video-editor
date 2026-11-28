@@ -78,7 +78,7 @@
       "steps": [
         {
           "speaker": "",
-          "text": "",
+          "text": "이 자리 햇빛이 잘 들어서 좋다!",
           "duration": 2
         }
       ],
@@ -93,6 +93,11 @@
           "speaker": "친구",
           "text": "안녕! 나 여기 앉아도 돼? ",
           "duration": 3
+        },
+        {
+          "text": "다, 당연하지!",
+          "duration": 2.5,
+          "speaker": ""
         }
       ],
       "image": "../../사진/빈 옆자리를 가리키는 새 친구-13.png"
@@ -123,14 +128,14 @@
       "fit": "contain",
       "steps": [
         {
-          "speaker": "친구",
+          "speaker": "",
           "text": "주말에 뭐해? \n나랑 같이 도서관 가서 공부할래?",
           "duration": 3
         },
         {
-          "text": "좋아!\n같이 저녁도 먹자.",
+          "text": "좋아! 같이 저녁도 먹자.",
           "duration": 3,
-          "speaker": ""
+          "speaker": "친구"
         }
       ],
       "effects": {

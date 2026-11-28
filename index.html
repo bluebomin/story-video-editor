@@ -61,6 +61,7 @@
         <button id="download-previous" hidden>이전 편집 백업 JSON</button>
       </div>
       <p class="editor-note">ZIP에는 편집 설정과 선택한 음악이 들어갑니다. 사진은 기본 프로젝트를 사용합니다. 다른 사람의 화면에는 자동 반영되지 않습니다.</p>
+      <p id="draft-state" role="status"></p>
       <section class="editor-section">
         <div class="section-title"><h3>01 / 대사 · 자막</h3><span id="step-label"></span></div>
         <p id="edit-scene-name"></p>
@@ -91,7 +92,7 @@
         <p id="video-format"></p>
         <p>장면 준비 후 영상 길이만큼 시간이 걸립니다. 저장 중에는 이 탭을 열어 두세요. 다른 탭으로 이동하면 잠시 멈춥니다.</p>
         <details><summary>로컬에서 MP4 만들기</summary><p>프로젝트 ZIP을 저장한 뒤 <strong>영상 내보내기.cmd</strong>로 열면 MP4를 만들 수 있습니다.</p></details>
-        <button id="reset-edits">편집 초기화</button>
+        <button id="reset-edits">공유 기준본으로 되돌리기</button>
       </section>
       <p id="editor-status" role="status" aria-live="polite"></p>
     </aside>
