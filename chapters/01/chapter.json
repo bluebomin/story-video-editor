@@ -1,0 +1,163 @@
+{
+  "title": "학교에서 집까지",
+  "defaults": {},
+  "scenes": [
+    {
+      "id": "shot-01",
+      "title": "제목이 들어간 표지",
+      "fit": "contain",
+      "steps": [
+        {
+          "duration": 8,
+          "text": "너만은 내 편인 줄 알았어",
+          "style": "title"
+        }
+      ],
+      "image": "../../사진/보랏빛 밤, 침대 끝의 전화기-1.png"
+    },
+    {
+      "id": "intro-lunch-block",
+      "title": "빈자리에 앉아도 되는지 묻는 소녀",
+      "image": "../../사진/피드백수정-20261128/01_빈의자에_앉아도_되는지_묻다.png",
+      "fit": "contain",
+      "steps": [
+        {
+          "speaker": "소녀",
+          "text": "여기 앉아도 돼?",
+          "duration": 3
+        }
+      ]
+    },
+    {
+      "id": "intro-lunch-refuse",
+      "title": "가방을 올려 자리를 막음",
+      "image": "../../사진/초반빌드업-20261126/01_급식실_자리를_막는_가방.png",
+      "fit": "contain",
+      "steps": [
+        {
+          "speaker": "같은 반 학생",
+          "text": "여기 자리 있어.",
+          "duration": 3
+        },
+        {
+          "speaker": "",
+          "text": "",
+          "duration": 1
+        }
+      ]
+    },
+    {
+      "id": "intro-lunch-alone",
+      "title": "결국 혼자 먹는 점심",
+      "image": "../../사진/초반빌드업-20261126/03_결국_혼자_먹는_점심.png",
+      "fit": "contain",
+      "steps": [
+        {
+          "speaker": "",
+          "text": "",
+          "duration": 4
+        }
+      ]
+    },
+    {
+      "id": "shot-02",
+      "title": "조별활동 시작",
+      "fit": "contain",
+      "steps": [
+        {
+          "speaker": "",
+          "text": "",
+          "duration": 4
+        }
+      ],
+      "image": "../../사진/조별활동 속 홀로 남은 자리-1.png"
+    },
+    {
+      "id": "intro-group-reject",
+      "title": "함께하려 해도 거절당함",
+      "image": "../../사진/초반빌드업-20261126/04_모둠_참여를_거절당하다.png",
+      "fit": "contain",
+      "steps": [
+        {
+          "speaker": "소녀",
+          "text": "나도 같이 해도 돼?",
+          "duration": 3
+        },
+        {
+          "speaker": "같은 반 학생",
+          "text": "우리 다 찼어.",
+          "duration": 3
+        },
+        {
+          "speaker": "",
+          "text": "",
+          "duration": 1
+        }
+      ]
+    },
+    {
+      "id": "shot-03",
+      "title": "선생님이 조에 데려다줌",
+      "fit": "contain",
+      "steps": [
+        {
+          "speaker": "선생님",
+          "text": "여기 한 명 더 같이 하자.",
+          "duration": 3
+        },
+        {
+          "speaker": "",
+          "text": "",
+          "duration": 1
+        }
+      ],
+      "image": "../../사진/선생님이 가리킨 빈자리-2.png"
+    },
+    {
+      "id": "shot-04",
+      "title": "모둠 책상 위",
+      "fit": "contain",
+      "steps": [
+        {
+          "speaker": "소녀",
+          "text": "이건 이렇게 해보면 어떨까?",
+          "duration": 3
+        },
+        {
+          "speaker": "",
+          "text": "",
+          "duration": 2
+        },
+        {
+          "speaker": "다른 학생",
+          "text": "그냥 이걸로 하자.",
+          "duration": 3
+        },
+        {
+          "speaker": "같은 반 학생",
+          "text": "응, 그게 좋겠다.",
+          "duration": 3
+        },
+        {
+          "speaker": "",
+          "text": "",
+          "duration": 1
+        }
+      ],
+      "image": "../../사진/모둠 책상과 홀로 남은 손-3.png"
+    },
+    {
+      "id": "shot-05",
+      "title": "하교 직후 현관",
+      "fit": "contain",
+      "steps": [
+        {
+          "speaker": "",
+          "text": "",
+          "duration": 5
+        }
+      ],
+      "image": "../../사진/소매에 얼굴을 묻은 소녀.png"
+    }
+  ]
+}

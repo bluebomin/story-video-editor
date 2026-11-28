@@ -1,0 +1,18 @@
+{
+  "title": "엔딩",
+  "defaults": {},
+  "scenes": [
+    {
+      "id": "shot-52",
+      "title": "폰과 앱 삭제",
+      "fit": "contain",
+      "steps": [
+        {
+          "speaker": "",
+          "text": ""
+        }
+      ],
+      "image": "../../사진/휴대폰 옆으로 물러난 엄지-15.png"
+    }
+  ]
+}

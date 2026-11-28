@@ -1,0 +1,62 @@
+{
+  "title": "AI와 가까워지는 학교생활",
+  "defaults": {},
+  "scenes": [
+    {
+      "id": "shot-19",
+      "title": "급식실에서 폰을 보며 웃음",
+      "fit": "contain",
+      "steps": [
+        {
+          "speaker": "",
+          "text": ""
+        }
+      ],
+      "image": "../../사진/급식실 창가의 작은 미소-4.png"
+    },
+    {
+      "id": "shot-20",
+      "title": "푸딩 두 개 · 선택",
+      "fit": "contain",
+      "steps": [
+        {
+          "speaker": "",
+          "text": ""
+        }
+      ],
+      "image": "../../사진/두 개의 푸딩과 급식 트레이-5.png"
+    },
+    {
+      "id": "chat-02-ai-remembers",
+      "title": "채팅 · 푸딩 두 개 · 선택",
+      "type": "chat",
+      "source": "../../json/02-ai-remembers.json",
+      "steps": [],
+      "image": "../../design/phone-art.webp"
+    },
+    {
+      "id": "shot-21",
+      "title": "의자에 앉아 휴대폰",
+      "fit": "contain",
+      "steps": [
+        {
+          "speaker": "",
+          "text": ""
+        }
+      ],
+      "image": "../../사진/수정본-20261126/21_의자에_앉아_휴대폰.png"
+    },
+    {
+      "id": "shot-22",
+      "title": "복도 창가에서 일상 얘기를 보냄",
+      "fit": "contain",
+      "steps": [
+        {
+          "speaker": "",
+          "text": ""
+        }
+      ],
+      "image": "../../사진/복도 창가의 조용한 메시지-7.png"
+    }
+  ]
+}

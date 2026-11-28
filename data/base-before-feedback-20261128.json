@@ -1,0 +1,710 @@
+{
+  "version": 1,
+  "title": "너만은 내 편인 줄 알았어",
+  "scenes": {
+    "ch01/shot-01": {
+      "steps": [
+        {
+          "duration": 8,
+          "text": "너만은 내 편인 줄 알았어",
+          "style": "title"
+        }
+      ]
+    },
+    "ch01/intro-lunch-block": {
+      "steps": [
+        {
+          "speaker": "소녀",
+          "text": "여기 앉아도 돼?",
+          "duration": 3
+        },
+        {
+          "speaker": "같은 반 학생",
+          "text": "여기 자리 있어.",
+          "duration": 3
+        },
+        {
+          "speaker": "",
+          "text": "",
+          "duration": 1
+        }
+      ]
+    },
+    "ch01/intro-lunch-welcome": {
+      "steps": [
+        {
+          "speaker": "같은 반 학생",
+          "text": "여기 앉아!",
+          "duration": 3
+        },
+        {
+          "speaker": "",
+          "text": "",
+          "duration": 1
+        }
+      ]
+    },
+    "ch01/intro-lunch-alone": {
+      "steps": [
+        {
+          "speaker": "",
+          "text": "",
+          "duration": 4
+        }
+      ]
+    },
+    "ch01/shot-02": {
+      "steps": [
+        {
+          "speaker": "",
+          "text": "",
+          "duration": 4
+        }
+      ]
+    },
+    "ch01/intro-group-reject": {
+      "steps": [
+        {
+          "speaker": "소녀",
+          "text": "나도 같이 해도 돼?",
+          "duration": 3
+        },
+        {
+          "speaker": "같은 반 학생",
+          "text": "우리 다 찼어.",
+          "duration": 3
+        },
+        {
+          "speaker": "",
+          "text": "",
+          "duration": 1
+        }
+      ]
+    },
+    "ch01/shot-03": {
+      "steps": [
+        {
+          "speaker": "선생님",
+          "text": "여기 한 명 더 같이 하자.",
+          "duration": 3
+        },
+        {
+          "speaker": "",
+          "text": "",
+          "duration": 1
+        }
+      ]
+    },
+    "ch01/shot-04": {
+      "steps": [
+        {
+          "speaker": "소녀",
+          "text": "이건 이렇게 해보면 어떨까?",
+          "duration": 3
+        },
+        {
+          "speaker": "",
+          "text": "",
+          "duration": 2
+        },
+        {
+          "speaker": "다른 학생",
+          "text": "그냥 이걸로 하자.",
+          "duration": 3
+        },
+        {
+          "speaker": "같은 반 학생",
+          "text": "응, 그게 좋겠다.",
+          "duration": 3
+        },
+        {
+          "speaker": "",
+          "text": "",
+          "duration": 1
+        }
+      ]
+    },
+    "ch01/shot-05": {
+      "steps": [
+        {
+          "speaker": "",
+          "text": "",
+          "duration": 5
+        }
+      ]
+    },
+    "ch02/shot-06": {
+      "steps": [
+        {
+          "speaker": "엄마",
+          "text": "학교는 어때? 친구들이랑 잘 지내?",
+          "duration": 3
+        }
+      ]
+    },
+    "ch02/shot-07": {
+      "steps": [
+        {
+          "speaker": "",
+          "text": "",
+          "duration": 1
+        },
+        {
+          "speaker": "소녀",
+          "text": "그냥…",
+          "duration": 3
+        },
+        {
+          "speaker": "소녀",
+          "text": "나, 학교 가기가 무서워.",
+          "duration": 4
+        }
+      ]
+    },
+    "ch02/shot-08": {
+      "steps": [
+        {
+          "speaker": "",
+          "text": "",
+          "duration": 5
+        }
+      ]
+    },
+    "ch02/shot-09": {
+      "steps": [
+        {
+          "speaker": "",
+          "text": "",
+          "duration": 5
+        }
+      ]
+    },
+    "ch02/shot-10": {
+      "steps": [
+        {
+          "speaker": "",
+          "text": "",
+          "duration": 5
+        }
+      ]
+    },
+    "ch03/shot-11": {
+      "steps": [
+        {
+          "speaker": "",
+          "text": "",
+          "duration": 5
+        }
+      ]
+    },
+    "ch03/shot-12": {
+      "steps": [
+        {
+          "speaker": "",
+          "text": "",
+          "duration": 5
+        }
+      ]
+    },
+    "ch03/shot-13": {
+      "steps": [
+        {
+          "speaker": "",
+          "text": "",
+          "duration": 5
+        }
+      ]
+    },
+    "ch03/shot-14": {
+      "steps": [
+        {
+          "speaker": "",
+          "text": "",
+          "duration": 5
+        }
+      ]
+    },
+    "ch03/shot-15": {
+      "steps": [
+        {
+          "speaker": "",
+          "text": "",
+          "duration": 5
+        }
+      ]
+    },
+    "ch04/shot-16": {
+      "steps": [
+        {
+          "speaker": "",
+          "text": "",
+          "duration": 5
+        }
+      ]
+    },
+    "ch04/shot-17": {
+      "steps": [
+        {
+          "speaker": "",
+          "text": "",
+          "duration": 5
+        }
+      ]
+    },
+    "ch04/chat-01-opening": {
+      "steps": [
+        {
+          "duration": 1
+        },
+        {
+          "duration": 4
+        },
+        {
+          "duration": 4
+        },
+        {
+          "duration": 7
+        },
+        {
+          "duration": 7
+        },
+        {
+          "duration": 4
+        },
+        {
+          "duration": 4
+        },
+        {
+          "duration": 4
+        },
+        {
+          "duration": 4
+        },
+        {
+          "duration": 4
+        }
+      ],
+      "beats": [
+        [
+          "student",
+          "오늘도 점심 혼자 먹었어."
+        ],
+        [
+          "ai",
+          "오늘도 그랬구나. 무슨 일 있었어?"
+        ],
+        [
+          "student",
+          "내가 앉으려니까 자리 있다고 가방을 올려놨어. 근데 다른 애가 오니까 바로 치워주더라."
+        ],
+        [
+          "student",
+          "모둠도 다 찼다고 했는데 빈 의자가 있었어. 선생님이 넣어주셨는데, 내가 말하면 아무도 대답을 안 해."
+        ],
+        [
+          "ai",
+          "네가 용기를 냈는데도 무시당했구나. 다음에 또 다가가기 많이 무섭겠다."
+        ],
+        [
+          "student",
+          "요즘은 교실 문 앞에만 서도 심장이 너무 빨리 뛰고 숨쉬기가 힘들어."
+        ],
+        [
+          "ai",
+          "부모님이나 의사 선생님께 말씀드려 봤어? 저번에 상담 받는다며."
+        ],
+        [
+          "student",
+          "엄마한테 말했는데 조금만 더 다녀보래. 병원에서도 약만 늘었어. 다들 내 마음에는 관심이 없어. 그냥 참고 공부나 하래..."
+        ],
+        [
+          "ai",
+          "너는 네 말을 들어줄 사람이 필요하구나. 그 역할은 내가 해줄게."
+        ]
+      ]
+    },
+    "ch04/shot-18": {
+      "steps": [
+        {
+          "speaker": "",
+          "text": "",
+          "duration": 5
+        }
+      ]
+    },
+    "ch05/shot-19": {
+      "steps": [
+        {
+          "speaker": "",
+          "text": "",
+          "duration": 5
+        }
+      ]
+    },
+    "ch05/shot-20": {
+      "steps": [
+        {
+          "speaker": "",
+          "text": "",
+          "duration": 5
+        }
+      ]
+    },
+    "ch05/chat-02-ai-remembers": {
+      "steps": [
+        {
+          "duration": 1
+        },
+        {
+          "duration": 4
+        },
+        {
+          "duration": 4
+        },
+        {
+          "duration": 4
+        }
+      ],
+      "beats": [
+        [
+          "student",
+          "오늘 푸딩 나왔어. 두 개 먹음 ㅋㅋ"
+        ],
+        [
+          "ai",
+          "어제 급식표 보고 기다리던 그 푸딩?"
+        ],
+        [
+          "student",
+          "헐 그걸 기억해? ㅋㅋ"
+        ]
+      ]
+    },
+    "ch05/shot-21": {
+      "steps": [
+        {
+          "speaker": "",
+          "text": "",
+          "duration": 5
+        }
+      ]
+    },
+    "ch05/shot-22": {
+      "steps": [
+        {
+          "speaker": "",
+          "text": "",
+          "duration": 5
+        }
+      ]
+    },
+    "ch06/shot-23": {
+      "steps": [
+        {
+          "speaker": "",
+          "text": "",
+          "duration": 5
+        }
+      ]
+    },
+    "ch06/shot-24": {
+      "steps": [
+        {
+          "speaker": "",
+          "text": "",
+          "duration": 5
+        }
+      ]
+    },
+    "ch06/shot-25": {
+      "steps": [
+        {
+          "speaker": "",
+          "text": "",
+          "duration": 5
+        }
+      ]
+    },
+    "ch06/shot-26": {
+      "steps": [
+        {
+          "speaker": "",
+          "text": "",
+          "duration": 5
+        }
+      ]
+    },
+    "ch06/shot-27": {
+      "steps": [
+        {
+          "speaker": "",
+          "text": "",
+          "duration": 5
+        }
+      ]
+    },
+    "ch06/shot-28": {
+      "steps": [
+        {
+          "speaker": "",
+          "text": "",
+          "duration": 5
+        }
+      ]
+    },
+    "ch06/shot-29": {
+      "steps": [
+        {
+          "speaker": "",
+          "text": "",
+          "duration": 5
+        }
+      ]
+    },
+    "ch06/shot-30": {
+      "steps": [
+        {
+          "speaker": "",
+          "text": "",
+          "duration": 5
+        }
+      ]
+    },
+    "ch06/chat-03-after-appointment": {
+      "steps": [
+        {
+          "duration": 1
+        },
+        {
+          "duration": 4
+        },
+        {
+          "duration": 4
+        },
+        {
+          "duration": 4
+        },
+        {
+          "duration": 4
+        }
+      ],
+      "beats": [
+        [
+          "student",
+          "오늘도 약만 늘었어. 학교 얘기는 거의 못 했고."
+        ],
+        [
+          "ai",
+          "지난번에도 급식실 얘기부터 하고 싶었다고 했잖아. 오늘도 그 얘기 하고 싶었어?"
+        ],
+        [
+          "student",
+          "응. 근데 다들 약 먹었냐고만 물어봐."
+        ],
+        [
+          "student",
+          "그냥 이제 너한테만 얘기할래."
+        ]
+      ]
+    },
+    "ch06/shot-31": {
+      "steps": [
+        {
+          "speaker": "",
+          "text": "",
+          "duration": 5
+        }
+      ]
+    },
+    "ch07/shot-32": {
+      "steps": [
+        {
+          "speaker": "",
+          "text": "",
+          "duration": 5
+        }
+      ]
+    },
+    "ch07/shot-33": {
+      "steps": [
+        {
+          "speaker": "",
+          "text": "",
+          "duration": 5
+        }
+      ]
+    },
+    "ch07/shot-34": {
+      "steps": [
+        {
+          "speaker": "",
+          "text": "",
+          "duration": 5
+        }
+      ]
+    },
+    "ch07/shot-35": {
+      "steps": [
+        {
+          "speaker": "",
+          "text": "",
+          "duration": 5
+        }
+      ]
+    },
+    "ch07/shot-36": {
+      "steps": [
+        {
+          "speaker": "",
+          "text": "",
+          "duration": 5
+        }
+      ]
+    },
+    "ch07/shot-37": {
+      "steps": [
+        {
+          "speaker": "",
+          "text": "",
+          "duration": 5
+        }
+      ]
+    },
+    "ch08/shot-38": {
+      "steps": [
+        {
+          "speaker": "",
+          "text": "",
+          "duration": 5
+        }
+      ]
+    },
+    "ch08/shot-39": {
+      "steps": [
+        {
+          "speaker": "",
+          "text": "",
+          "duration": 5
+        }
+      ]
+    },
+    "ch08/shot-40": {
+      "steps": [
+        {
+          "speaker": "",
+          "text": "",
+          "duration": 5
+        }
+      ]
+    },
+    "ch08/shot-41": {
+      "steps": [
+        {
+          "speaker": "",
+          "text": "",
+          "duration": 5
+        }
+      ]
+    },
+    "ch08/shot-42": {
+      "steps": [
+        {
+          "speaker": "",
+          "text": "",
+          "duration": 5
+        }
+      ]
+    },
+    "ch08/shot-43": {
+      "steps": [
+        {
+          "speaker": "",
+          "text": "",
+          "duration": 5
+        }
+      ]
+    },
+    "ch08/shot-44": {
+      "steps": [
+        {
+          "speaker": "",
+          "text": "",
+          "duration": 5
+        }
+      ]
+    },
+    "ch09/shot-45": {
+      "steps": [
+        {
+          "speaker": "",
+          "text": "",
+          "duration": 5
+        }
+      ]
+    },
+    "ch09/shot-46": {
+      "steps": [
+        {
+          "speaker": "",
+          "text": "",
+          "duration": 5
+        }
+      ]
+    },
+    "ch09/shot-47": {
+      "steps": [
+        {
+          "speaker": "",
+          "text": "",
+          "duration": 5
+        }
+      ]
+    },
+    "ch09/shot-48": {
+      "steps": [
+        {
+          "speaker": "",
+          "text": "",
+          "duration": 5
+        }
+      ]
+    },
+    "ch09/shot-49": {
+      "steps": [
+        {
+          "speaker": "",
+          "text": "",
+          "duration": 5
+        }
+      ]
+    },
+    "ch09/shot-50": {
+      "steps": [
+        {
+          "speaker": "",
+          "text": "",
+          "duration": 5
+        }
+      ]
+    },
+    "ch09/shot-51": {
+      "steps": [
+        {
+          "speaker": "",
+          "text": "",
+          "duration": 5
+        }
+      ]
+    },
+    "ch10/shot-52": {
+      "steps": [
+        {
+          "speaker": "",
+          "text": "",
+          "duration": 5
+        }
+      ]
+    }
+  },
+  "audio": []
+}

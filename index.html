@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>너만은 내 편인 줄 알았어 · 장면 재생기</title>
+  <link rel="stylesheet" href="design/chat.css">
+  <link rel="stylesheet" href="design/chat-ink.css">
+  <link rel="stylesheet" href="player/player.css">
+  <link rel="stylesheet" href="player/editor.css">
+</head>
+<body>
+  <main id="screen" aria-label="발표 화면">
+    <div id="stage" class="stage">
+      <img id="image" class="art" alt="">
+      <section id="chat" class="phone" hidden>
+        <div class="chat-app">
+          <div class="status"><span id="clock"></span><span class="battery"></span></div>
+          <header class="chat-title"><span class="mark">✦</span><h1>ChatGPT</h1></header>
+          <div id="messages" role="log"></div>
+          <div class="composer"><span>메시지 보내기</span><span>↑</span></div>
+          <div class="home-bar"></div>
+        </div>
+      </section>
+      <div id="caption" hidden><strong id="speaker"></strong><p id="line"></p></div>
+      <p id="error" role="alert" hidden></p>
+    </div>
+    <nav id="controls" aria-label="재생 조작">
+      <div class="heading"><span>STORY PLAYER</span><span id="position"></span></div>
+      <div class="timeline-heading"><strong id="timecode">00:00.0 / 00:00.0</strong><span id="save-state">편집 준비 중</span></div>
+      <input id="scrubber" type="range" min="0" max="1" step="0.05" value="0" aria-label="영상 시간 이동">
+      <div id="chapter-track" aria-label="챕터 시간표"></div>
+      <div id="audio-track" aria-label="음악 배치 시간표"></div>
+      <div class="playback-settings">
+        <label>재생 범위 <select id="chapters"><option value="all">전체 챕터</option></select></label>
+        <label>속도 <input id="speed" type="number" min="0.1" step="0.1" value="1"> 배</label>
+        <label><input id="loop" type="checkbox"> 선택 범위 반복</label>
+      </div>
+      <select id="scenes" aria-label="장면 선택"></select>
+      <div class="buttons">
+        <button id="previous">← 이전</button><button id="next">다음 ↵</button>
+        <button id="play">자동 재생</button><button id="restart">처음부터</button>
+        <button id="fullscreen">전체화면</button><button id="record">녹화 화면</button>
+      </div>
+      <p>Enter / → 다음 대사 · ← 이전 · Space 자동 재생/일시정지 · R 현재 장면 처음 · F 전체화면 · H 조작부 숨기기/표시</p>
+      <small>자막과 음악 편집은 이 브라우저에 자동 저장됩니다. 팀원에게는 음악 포함 프로젝트 ZIP을 보내 주세요.</small>
+    </nav>
+    <aside id="editor" aria-label="영상 편집">
+      <header><span class="eyebrow">STORY CUT · EDITOR</span><h2>장면과 소리</h2><p>사진은 그대로, 대사와 리듬을 편집해요.</p></header>
+      <div class="project-actions">
+        <button id="export-bundle">프로젝트 ZIP 저장</button>
+        <label class="file-button">프로젝트 불러오기<input id="import-project" type="file" accept=".zip,.json" hidden></label>
+        <button id="export-json">설정 JSON</button>
+        <button id="download-previous" hidden>이전 편집 백업 JSON</button>
+      </div>
+      <p class="editor-note">ZIP에는 편집 설정과 선택한 음악이 들어갑니다. 사진은 기본 프로젝트를 사용합니다. 다른 사람의 화면에는 자동 반영되지 않습니다.</p>
+      <section class="editor-section">
+        <div class="section-title"><h3>01 / 대사 · 자막</h3><span id="step-label"></span></div>
+        <p id="edit-scene-name"></p>
+        <label>화자 <input id="edit-speaker" placeholder="비우면 화자 숨김"></label>
+        <label id="chat-role-label" hidden>메시지 주체<select id="edit-role"><option value="student">소녀</option><option value="ai">AI</option><option value="date">날짜 구분</option></select></label>
+        <label>대사 <textarea id="edit-text" rows="4" placeholder="빈칸이면 사진만 표시"></textarea></label>
+        <label>표시 시간 (초)<input id="edit-duration" type="number" min="0.1" max="3600" step="0.1" value="5"></label>
+        <div class="edit-buttons"><button id="apply-step">현재 대사 적용</button><button id="add-step">뒤에 대사 추가</button><button id="delete-step">현재 대사 삭제</button></div>
+      </section>
+      <section class="editor-section">
+        <div class="section-title"><h3>02 / 음악 · 효과음</h3><span id="audio-count">0 clips</span></div>
+        <label class="file-button upload">음악 파일 추가<input id="audio-files" type="file" accept="audio/*" multiple hidden></label>
+        <p class="editor-note">현재 영상 시간에 삽입됩니다. 시작·원본 사용 구간·음량을 초 단위로 바꾸세요. 재생 버튼으로 영상과 함께 들을 수 있습니다.</p>
+        <div id="audio-clips"></div>
+      </section>
+      <section class="editor-section export-help"><h3>03 / MP4 만들기</h3><p>프로젝트 ZIP을 내려받은 뒤 로컬 폴더의 <strong>영상 내보내기.cmd</strong>로 열면 자막·채팅·음악이 포함된 MP4가 만들어집니다.</p><button id="reset-edits">편집 초기화</button></section>
+      <p id="editor-status" role="status" aria-live="polite"></p>
+    </aside>
+  </main>
+  <script type="module" src="player/player.js"></script>
+</body>
+</html>

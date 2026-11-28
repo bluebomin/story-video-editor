@@ -1,0 +1,36 @@
+/* Quiet, printed-looking dark UI shared by both players. */
+.phone {
+  background:#19191d;
+  color:#e4ded3;
+  font-family:'Batang','바탕','AppleMyungjo',serif;
+  box-shadow:inset 0 0 5cqw #0006;
+}
+.chat-app {
+  position:relative;
+  background:radial-gradient(ellipse at 18% 0%,#39313b25,transparent 70%),#19191d;
+}
+.chat-app::after {
+  content:'';
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  opacity:.055;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23n)' d='M0 0h160v160H0z'/%3E%3C/svg%3E");
+}
+.status { color:#938d91; font-weight:400; }
+.battery { border-color:#827a80; background:linear-gradient(90deg,#827a80 78%,transparent 78%) content-box; }
+.chat-title { padding:3.2cqw 6.5cqw 4cqw; border-bottom:.2cqw solid #b6a79930; }
+.chat-title h1 { font-family:inherit; font-size:4.7cqw; font-weight:400; letter-spacing:.12cqw; color:#d8cfc2; }
+.mark { color:#a99b8d; font-size:4.6cqw; font-weight:400; }
+#messages { gap:4.6cqw; padding:4.2cqw 6cqw 6cqw; }
+.time-divider { color:#93888e; font-size:3.3cqw; }
+.bubble { font-size:4.65cqw; line-height:1.65; letter-spacing:0; padding:3cqw 3.6cqw; }
+.bubble::before { display:block; margin-bottom:1.6cqw; color:#aca095; font:400 2.9cqw 'Malgun Gothic',sans-serif; letter-spacing:.15cqw; }
+.student { background:#383039; color:#e8dfd8; border:.2cqw solid #a68d9d25; border-radius:1cqw .7cqw 1.2cqw .8cqw; }
+.student::before { content:'나'; }
+.ai { background:transparent; color:#ddd8cd; border:0; border-left:.3cqw solid #96857560; border-radius:0; padding-left:3.5cqw; }
+.ai::before { content:'ChatGPT'; }
+.composer { border:0; border-top:.2cqw solid #b6a79930; border-radius:0; background:transparent; color:#92868e; padding:3cqw 1cqw; font-family:inherit; }
+#send { background:#39313a; color:#d8cbc9; border-radius:.8cqw; font-size:4.1cqw; }
+#draft.typing { color:#e4ded3; }
+.home-bar { background:#776c74; opacity:.6; height:.65cqw; width:22cqw; }

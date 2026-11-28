@@ -1,0 +1,82 @@
+{
+  "title": "너만은 내 편인 줄 알았어",
+  "defaults": {
+    "duration": 5,
+    "chatDuration": 4,
+    "fit": "contain"
+  },
+  "caption": {
+    "fontSize": 2.1,
+    "bottom": 6,
+    "width": 80
+  },
+  "playback": {
+    "chapter": "all",
+    "loop": false,
+    "speed": 1
+  },
+  "chapters": [
+    {
+      "id": "ch01",
+      "title": "학교에서 집까지",
+      "file": "chapters/01/chapter.json",
+      "enabled": true
+    },
+    {
+      "id": "ch02",
+      "title": "첫 저녁 식탁",
+      "file": "chapters/02/chapter.json",
+      "enabled": true
+    },
+    {
+      "id": "ch03",
+      "title": "첫 진료와 귀가",
+      "file": "chapters/03/chapter.json",
+      "enabled": true
+    },
+    {
+      "id": "ch04",
+      "title": "첫 AI 상담",
+      "file": "chapters/04/chapter.json",
+      "enabled": true
+    },
+    {
+      "id": "ch05",
+      "title": "AI와 가까워지는 학교생활",
+      "file": "chapters/05/chapter.json",
+      "enabled": true
+    },
+    {
+      "id": "ch06",
+      "title": "재진과 약을 미루는 시간",
+      "file": "chapters/06/chapter.json",
+      "enabled": true
+    },
+    {
+      "id": "ch07",
+      "title": "몰입 뒤에 마주한 빈자리",
+      "file": "chapters/07/chapter.json",
+      "enabled": true
+    },
+    {
+      "id": "ch08",
+      "title": "상담과 회복",
+      "file": "chapters/08/chapter.json",
+      "enabled": true
+    },
+    {
+      "id": "ch09",
+      "title": "계절 변화와 새 학년",
+      "file": "chapters/09/chapter.json",
+      "enabled": true
+    },
+    {
+      "id": "ch10",
+      "title": "엔딩",
+      "file": "chapters/10/chapter.json",
+      "enabled": true
+    }
+  ],
+  "revision": "feedback-20261128-v3",
+  "previousDefaults": "data/base-before-feedback-20261128.json"
+}

@@ -1,0 +1,67 @@
+{
+  "title": "첫 AI 상담",
+  "defaults": {},
+  "scenes": [
+    {
+      "id": "shot-16",
+      "title": "침대에 앉아 폰을 듦",
+      "fit": "contain",
+      "steps": [
+        {
+          "speaker": "",
+          "text": ""
+        }
+      ],
+      "image": "../../사진/보랏빛 밤, 침대 끝의 전화기-1.png"
+    },
+    {
+      "id": "shot-17",
+      "title": "첫 폰 화면",
+      "fit": "contain",
+      "steps": [
+        {
+          "speaker": "",
+          "text": ""
+        }
+      ],
+      "image": "../../사진/라벤더 이불 위의 휴대폰-2.png"
+    },
+    {
+      "id": "chat-01-opening",
+      "title": "채팅 · 첫 폰 화면",
+      "type": "chat",
+      "source": "../../json/01-opening.json",
+      "steps": [],
+      "image": "../../사진/라벤더 이불 위의 휴대폰-2.png",
+      "screen": {
+        "left": 39.08,
+        "top": 6.55,
+        "width": 22.08,
+        "height": 78.2
+      },
+      "durations": [
+        4,
+        4,
+        7,
+        7,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "id": "shot-18",
+      "title": "위로를 읽고 진정",
+      "fit": "contain",
+      "steps": [
+        {
+          "speaker": "",
+          "text": ""
+        }
+      ],
+      "image": "../../사진/위로를 읽고 진정한 순간-3.png"
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "title": "첫 진료와 귀가",
+  "defaults": {},
+  "scenes": [
+    {
+      "id": "shot-11",
+      "title": "첫 병원 진료실 입장 · 재활용 우선",
+      "fit": "contain",
+      "steps": [
+        {
+          "speaker": "",
+          "text": ""
+        }
+      ],
+      "image": "../../사진/진료실 문턱을 넘는 소녀.png"
+    },
+    {
+      "id": "shot-12",
+      "title": "의사에게 힘든 일을 말함",
+      "fit": "contain",
+      "steps": [
+        {
+          "speaker": "소녀",
+          "text": "학교 가는 게 너무 무섭고 숨이 막혀요.",
+          "duration": 5
+        }
+      ],
+      "image": "../../사진/의사에게 조심스럽게 말하는 소녀-1.png"
+    },
+    {
+      "id": "shot-13",
+      "title": "의사의 무심한 타이핑 · 재활용 우선",
+      "fit": "contain",
+      "steps": [
+        {
+          "speaker": "",
+          "text": ""
+        }
+      ],
+      "image": "../../사진/맞은편 의사의 무심한 타이핑-2.png"
+    },
+    {
+      "id": "shot-14",
+      "title": "약국약봉투를 들고 귀가",
+      "fit": "contain",
+      "steps": [
+        {
+          "speaker": "",
+          "text": ""
+        }
+      ],
+      "image": "../../사진/수정본-20261126/14_약국약봉투를_들고_귀가.png"
+    },
+    {
+      "id": "shot-15",
+      "title": "책상위 첫 약국약봉투",
+      "fit": "contain",
+      "steps": [
+        {
+          "speaker": "",
+          "text": ""
+        }
+      ],
+      "image": "../../사진/수정본-20261126/15_책상위_첫_약국약봉투.png"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+# Local tools and generated artifacts
+.sites/
+.feedback/
+chat-transfer-work/
+exports/
+previews/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+node_modules/
+.env
+.env.*
+*.log
+*-generation-log.json
+image-generation-log.json
+image-revisions.json
+phone-chat-scenes.zip
+Thumbs.db
+.DS_Store

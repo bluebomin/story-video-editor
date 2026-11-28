@@ -1,0 +1,24 @@
+body { background:#100e16; color:#eee8f3; overflow:auto; }
+[hidden] { display:none !important; }
+#screen { width:100%; min-height:100dvh; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+#stage { width:min(100vw, calc((100dvh - 280px) * 16 / 9)); aspect-ratio:16/9; flex:none; background:#08070b; container-type:inline-size; }
+#image { object-fit:contain; }
+#caption { position:absolute; bottom:var(--caption-bottom,6%); left:50%; transform:translateX(-50%); width:var(--caption-width,80%); padding:1.2cqw 2cqw; border-radius:.6cqw; background:#100d18de; color:#fff; text-align:center; font-size:var(--caption-fontSize,2.1cqw); line-height:1.55; }
+#caption p { margin:0; white-space:pre-wrap; word-break:keep-all; }
+#speaker { display:block; color:#d9c1ee; font-size:1.4cqw; margin-bottom:.4cqw; }
+#speaker:empty { display:none; }
+#caption.title { inset:0; transform:none; width:100%; border-radius:0; display:flex; align-items:center; justify-content:center; background:#100d1855; font-size:4.4cqw; padding:8cqw; text-shadow:0 2px 20px #000; }
+.playback-settings { display:flex; align-items:center; flex-wrap:wrap; gap:16px; margin-bottom:10px; }
+.playback-settings label { display:flex; align-items:center; gap:8px; }
+#speed { width:60px; padding:6px; background:#211b2b; color:#fff; border:1px solid #493b59; }
+#controls { width:min(100%,1100px); padding:18px 24px; font-size:13px; color:#b9adca; }
+.heading { display:flex; justify-content:space-between; letter-spacing:.12em; margin-bottom:10px; }
+select { width:100%; padding:8px; background:#211b2b; color:#eee; border:1px solid #493b59; border-radius:6px; }
+.buttons { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+.buttons button { background:#30253e; color:#fff; border:1px solid #584369; border-radius:6px; padding:8px 14px; }
+.buttons button:hover { background:#503d65; }
+#controls p { margin:10px 0 5px; line-height:1.6; }
+.clean #stage { width:min(100vw,177.7778dvh); }
+.clean { cursor:none; }
+#screen:fullscreen { background:#000; }
+#error { position:absolute; inset:auto 5% 5%; background:#5b2335; padding:20px; font-size:1.5cqw; }

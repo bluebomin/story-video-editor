@@ -1,0 +1,96 @@
+{
+  "title": "상담과 회복",
+  "defaults": {},
+  "scenes": [
+    {
+      "id": "shot-38",
+      "title": "엄마와 기다리는 대기실",
+      "fit": "contain",
+      "steps": [
+        {
+          "speaker": "",
+          "text": ""
+        }
+      ],
+      "image": "../../사진/청록 벤치에서 기다리는 모녀-1.png"
+    },
+    {
+      "id": "shot-39",
+      "title": "상담사가 끝까지 들음",
+      "fit": "contain",
+      "steps": [
+        {
+          "speaker": "",
+          "text": ""
+        }
+      ],
+      "image": "../../사진/상담실에서 끝까지 들어주는 상담사-2.png"
+    },
+    {
+      "id": "shot-40",
+      "title": "손을 잡고 집으로",
+      "fit": "contain",
+      "steps": [
+        {
+          "speaker": "",
+          "text": ""
+        }
+      ],
+      "image": "../../사진/손을 잡고 집으로-3.png"
+    },
+    {
+      "id": "shot-41",
+      "title": "밤중에 잠에서 깸",
+      "fit": "contain",
+      "steps": [
+        {
+          "speaker": "",
+          "text": ""
+        }
+      ],
+      "image": "../../사진/달빛에 잠에서 깬 소녀-4.png"
+    },
+    {
+      "id": "shot-42",
+      "title": "습관적으로 AI 앱을 엶",
+      "fit": "contain",
+      "steps": [
+        {
+          "speaker": "",
+          "text": ""
+        }
+      ],
+      "image": "../../사진/라벤더 밤, 빈 휴대폰 화면-5.png"
+    },
+    {
+      "id": "shot-43",
+      "title": "다시 앱을 닫음",
+      "fit": "contain",
+      "steps": [
+        {
+          "speaker": "",
+          "text": ""
+        }
+      ],
+      "image": "../../사진/휴대폰을 내리며 앱을 닫는 순간-6.png"
+    },
+    {
+      "id": "shot-44",
+      "title": "부모님께 다가가는 밤",
+      "fit": "contain",
+      "steps": [
+        {
+          "speaker": "",
+          "text": "",
+          "duration": 2
+        },
+        {
+          "speaker": "엄마·아빠",
+          "text": "딸, 이리 와. 수다 좀 떨까?",
+          "duration": 5
+        }
+      ],
+      "image": "../../사진/수정본-20261126/44_부모님께_다가가는_밤.png"
+    }
+  ]
+}

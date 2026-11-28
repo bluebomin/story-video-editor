@@ -1,0 +1,43 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {timeline,clipPosition,validateEdit,applyEdit,migrateEdit,snapshotProject} from './edit-model.mjs';
+import {packBundle,unpackBundle} from './bundle.mjs';
+const project=()=>({chapters:[{scenes:[{chapter:'a',id:'s',steps:[{text:'a',duration:2},{text:'b',duration:3}]}]}]});
+test('timeline recalculates cumulative timings and trims audio with exclusive end',()=>{
+  assert.deepEqual(timeline(project().chapters[0].scenes).map(f=>f.start),[0,2]);
+  const clip={start:4,in:10,out:12};
+  assert.equal(clipPosition(clip,3.9),null);assert.equal(clipPosition(clip,4),10);
+  assert.equal(clipPosition(clip,5.5),11.5);assert.equal(clipPosition(clip,6),null);
+});
+test('project changes validate before application and never accept bad timing',()=>{
+  const p=project(),edit=snapshotProject(p,[]);
+  edit.scenes['a/s'].steps[0]={text:'새 대사',duration:4};
+  applyEdit(p,edit);assert.equal(timeline(p.chapters[0].scenes)[1].start,4);
+  edit.scenes['a/s'].steps[0].duration=0;assert.throws(()=>validateEdit(edit,p),/표시 시간/);
+  assert.equal(p.chapters[0].scenes[0].steps[0].duration,4);
+});
+test('revised defaults do not get overwritten by older saved scene copies',()=>{
+  const p=project(),previous=snapshotProject(p),draft=structuredClone(previous);
+  draft.scenes.removed={steps:[{duration:3,text:'old stranger'}]};
+  p.revision='new-review';
+  p.chapters[0].scenes.push({chapter:'a',id:'unaffected',steps:[{text:'old',duration:3}]});
+  previous.scenes['a/unaffected']={steps:[{text:'old',duration:3}]};
+  draft.scenes['a/unaffected']={steps:[{text:'personal edit',duration:3}]};
+  p.chapters[0].scenes[0].steps[0].text='reviewed line';
+  const result=migrateEdit(draft,p,previous);
+  assert.ok(!result.edit.scenes['a/s']);
+  assert.ok(!result.edit.scenes.removed);
+  applyEdit(p,result.edit);
+  assert.equal(p.chapters[0].scenes[0].steps[0].text,'reviewed line');
+  assert.equal(p.chapters[0].scenes[1].steps[0].text,'personal edit');
+  const conflict=structuredClone(previous);conflict.scenes['a/s'].steps[0].text='conflicting personal line';
+  assert.ok(migrateEdit(conflict,p,previous).conflicts.includes('a/s'));
+});
+test('ZIP round-trips Korean JSON, binary audio, and catches damaged bytes',async()=>{
+  const zip=await packBundle([['editor.json',new Blob(['{"text":"한국어"}'])],['audio/test.wav',new Blob([new Uint8Array([0,1,255])])]]);
+  const read=await unpackBundle(zip);
+  assert.equal(await read.get('editor.json').text(),'{"text":"한국어"}');
+  assert.deepEqual(new Uint8Array(await read.get('audio/test.wav').arrayBuffer()),new Uint8Array([0,1,255]));
+  const broken=new Uint8Array(await zip.arrayBuffer());broken[45]^=1;
+  await assert.rejects(unpackBundle(new Blob([broken])));
+});

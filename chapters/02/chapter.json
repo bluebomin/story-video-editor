@@ -1,0 +1,79 @@
+{
+  "title": "첫 저녁 식탁",
+  "defaults": {},
+  "scenes": [
+    {
+      "id": "shot-06",
+      "title": "식사와 부모님 잡담",
+      "fit": "contain",
+      "steps": [
+        {
+          "speaker": "엄마",
+          "text": "학교는 어때? 친구들이랑 잘 지내?",
+          "duration": 3
+        }
+      ],
+      "image": "../../사진/부모의 대화, 딸의 침묵-1.png"
+    },
+    {
+      "id": "shot-07",
+      "title": "망설이다 말을 꺼냄",
+      "fit": "contain",
+      "steps": [
+        {
+          "speaker": "",
+          "text": "",
+          "duration": 1
+        },
+        {
+          "speaker": "소녀",
+          "text": "그냥…",
+          "duration": 3
+        },
+        {
+          "speaker": "소녀",
+          "text": "나, 학교 가기가 무서워.",
+          "duration": 4
+        }
+      ],
+      "image": "../../사진/저녁 식탁에서 망설이는 소녀-2.png"
+    },
+    {
+      "id": "shot-08",
+      "title": "학교에서 느끼는 공황 증상을 설명",
+      "fit": "contain",
+      "steps": [
+        {
+          "speaker": "",
+          "text": ""
+        }
+      ],
+      "image": "../../사진/저녁 식탁의 숨 가쁜 고백-3.png"
+    },
+    {
+      "id": "shot-09",
+      "title": "아빠가 병원을 제안",
+      "fit": "contain",
+      "steps": [
+        {
+          "speaker": "아빠",
+          "text": "요즘 정신과 가는 거 별일 아니야. 한 번 가볼래?",
+          "duration": 6
+        }
+      ],
+      "image": "../../사진/젓가락을 내려놓은 아빠-4.png"
+    },
+    {
+      "id": "shot-10",
+      "title": "엄마의 가벼운 위로",
+      "fit": "contain",
+      "steps": [
+        {
+          "speaker": "",
+          "text": ""
+        }
+      ],
+      "image": "../../사진/엄마의 가벼운 위로-5.png"
+    }
+  ]
+}

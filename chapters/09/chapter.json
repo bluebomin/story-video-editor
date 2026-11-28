@@ -1,0 +1,91 @@
+{
+  "title": "계절 변화와 새 학년",
+  "defaults": {},
+  "scenes": [
+    {
+      "id": "shot-45",
+      "title": "가을 공원에서 가볍게 달림",
+      "fit": "contain",
+      "steps": [
+        {
+          "speaker": "",
+          "text": ""
+        }
+      ],
+      "image": "../../사진/가을 노을 속 공원 조깅-8.png"
+    },
+    {
+      "id": "shot-46",
+      "title": "겨울 도서관에서 책갈피를 꽂음",
+      "fit": "contain",
+      "steps": [
+        {
+          "speaker": "",
+          "text": ""
+        }
+      ],
+      "image": "../../사진/겨울 도서관의 버건디 책갈피-9.png"
+    },
+    {
+      "id": "shot-48",
+      "title": "새 교실 문 앞에서 잠깐 멈춤",
+      "fit": "contain",
+      "steps": [
+        {
+          "speaker": "",
+          "text": ""
+        }
+      ],
+      "image": "../../사진/새 교실 문 앞의 멈춤-11.png"
+    },
+    {
+      "id": "shot-47",
+      "title": "3월, 새 학년",
+      "fit": "contain",
+      "steps": [
+        {
+          "speaker": "소녀 (속마음)",
+          "text": "친구 사귈 수 있을거야. 설령 혼자여도 괜찮아.",
+          "duration": 6
+        }
+      ],
+      "image": "../../사진/3월 새 학년 교실 풍경-10.png"
+    },
+    {
+      "id": "shot-49",
+      "title": "교실에 들어가 자리에 앉음",
+      "fit": "contain",
+      "steps": [
+        {
+          "speaker": "",
+          "text": ""
+        }
+      ],
+      "image": "../../사진/새 교실의 창가 소녀와 빈자리-12.png"
+    },
+    {
+      "id": "shot-50",
+      "title": "새 친구가 옆자리를 가리킴",
+      "fit": "contain",
+      "steps": [
+        {
+          "speaker": "",
+          "text": ""
+        }
+      ],
+      "image": "../../사진/빈 옆자리를 가리키는 새 친구-13.png"
+    },
+    {
+      "id": "shot-51",
+      "title": "두 사람이 나란히 앉음",
+      "fit": "contain",
+      "steps": [
+        {
+          "speaker": "",
+          "text": ""
+        }
+      ],
+      "image": "../../사진/피드백수정-20261128/58_앞을_향해_나란히_앉은_두사람.png"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>너만은 내 편인 줄 알았어 · 채팅 장면</title>
+  <link rel="stylesheet" href="chat.css">
+  <link rel="stylesheet" href="chat-ink.css">
+</head>
+<body>
+  <main class="stage" aria-label="밤에 학생이 손에 든 스마트폰 채팅 장면">
+    <img class="art" alt="" src="phone-art.webp">
+    <section class="phone" aria-label="스마트폰 화면">
+      <div class="chat-app">
+        <div class="status"><span id="clock"></span><span class="battery" aria-label="배터리 잔량"></span></div>
+        <header class="chat-title"><span class="mark" aria-hidden="true">✦</span><h1>ChatGPT</h1></header>
+        <div id="messages" role="log" aria-label="채팅 메시지" aria-live="off"></div>
+        <div class="composer"><span id="draft">메시지 보내기</span><button id="send" aria-label="다음 메시지" disabled>↑</button></div>
+        <div class="home-bar" aria-hidden="true"></div>
+      </div>
+    </section>
+    <p id="load-error" class="load-error" role="alert" hidden></p>
+    <aside id="help" hidden><strong>촬영용 키보드 조작</strong>Enter · 다음 메시지<br>1 / 2 / 3 · 장면 선택<br>R · 장면 처음부터<br>? · 이 안내 닫기</aside>
+  </main>
+  <script src="chat.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+{
+  "title": "재진과 약을 미루는 시간",
+  "defaults": {},
+  "scenes": [
+    {
+      "id": "shot-23",
+      "title": "병원 재방문",
+      "fit": "contain",
+      "steps": [
+        {
+          "speaker": "",
+          "text": ""
+        }
+      ],
+      "image": "../../사진/병원으로 향하는 소녀-1.png"
+    },
+    {
+      "id": "shot-24",
+      "title": "익숙한 대기실",
+      "fit": "contain",
+      "steps": [
+        {
+          "speaker": "",
+          "text": ""
+        }
+      ],
+      "image": "../../사진/조용한 대기실의 빈자리-2.png"
+    },
+    {
+      "id": "shot-25",
+      "title": "형식적인 상담",
+      "fit": "contain",
+      "steps": [
+        {
+          "speaker": "소녀",
+          "text": "음... 괜찮아요.",
+          "duration": 4
+        },
+        {
+          "speaker": "",
+          "text": "",
+          "duration": 1
+        }
+      ],
+      "image": "../../사진/진료실의 조용한 상담-3.png"
+    },
+    {
+      "id": "shot-26",
+      "title": "미뤄둔 약국약봉투",
+      "fit": "contain",
+      "steps": [
+        {
+          "speaker": "",
+          "text": ""
+        }
+      ],
+      "image": "../../사진/수정본-20261126/26_미뤄둔_약국약봉투.png"
+    },
+    {
+      "id": "shot-27",
+      "title": "학교 복도를 걸으며 폰을 봄",
+      "fit": "contain",
+      "steps": [
+        {
+          "speaker": "",
+          "text": ""
+        }
+      ],
+      "image": "../../사진/휴대폰을 보며 걷는 소녀-5.png"
+    },
+    {
+      "id": "shot-28",
+      "title": "담임의 걱정스러운 시선",
+      "fit": "contain",
+      "steps": [
+        {
+          "speaker": "",
+          "text": ""
+        }
+      ],
+      "image": "../../사진/떠나는 소녀를 바라보는 담임의 걱정-6.png"
+    },
+    {
+      "id": "shot-29",
+      "title": "쌓인 미복용 약봉투",
+      "fit": "contain",
+      "steps": [
+        {
+          "speaker": "",
+          "text": ""
+        }
+      ],
+      "image": "../../사진/수정본-20261126/29_쌓인_미복용_약봉투.png"
+    },
+    {
+      "id": "shot-30",
+      "title": "밤늦게 AI와 채팅",
+      "fit": "contain",
+      "steps": [
+        {
+          "speaker": "",
+          "text": ""
+        }
+      ],
+      "image": "../../사진/문틈 너머, 밤늦은 채팅-8.png"
+    },
+    {
+      "id": "chat-03-after-appointment",
+      "title": "채팅 · 밤늦게 AI와 채팅",
+      "type": "chat",
+      "source": "../../json/03-after-appointment.json",
+      "steps": [],
+      "image": "../../design/phone-art.webp"
+    },
+    {
+      "id": "shot-31",
+      "title": "약봉투를 발견한 엄마",
+      "fit": "contain",
+      "steps": [
+        {
+          "speaker": "",
+          "text": ""
+        }
+      ],
+      "image": "../../사진/피드백수정-20261128/38_같은책상에서_약을_발견한_엄마.png"
+    }
+  ]
+}
