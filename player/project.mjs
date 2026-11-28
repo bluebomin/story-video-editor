@@ -1,3 +1,6 @@
+export function imageForStep(scene,index){
+  return new URL(scene.steps[index]?.image??scene.image,scene.assetBase??scene.image).href;
+}
 // Chapter order and inclusion belong to project.json; paths inside a chapter
 // are relative to that chapter file, including future images in its folder.
 export async function loadProject(projectURL, read) {
@@ -19,7 +22,7 @@ export async function loadProject(projectURL, read) {
       if (sceneIds.has(s.id)) throw new Error('장면 ID 중복: ' + s.id);
       sceneIds.add(s.id);
       if (!s.image) throw new Error('사진 누락: ' + s.id);
-      const result = {...s, chapter:entry.id, fit:s.fit ?? defaults.fit, image:new URL(s.image,file).href};
+      const result = {...s, chapter:entry.id, fit:s.fit ?? defaults.fit, image:new URL(s.image,file).href, assetBase:file.href};
       if (s.type === 'chat') {
         result.chat = s.source ? await read(new URL(s.source,file)) : s.chat;
         if (!Array.isArray(result.chat?.beats) || !Array.isArray(result.chat?.history)) throw new Error('채팅 형식 확인: ' + s.id);

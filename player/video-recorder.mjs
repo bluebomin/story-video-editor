@@ -1,4 +1,5 @@
 import {allScenes,sceneKey,timeline,formatTime} from './edit-model.mjs';
+import {imageForStep} from './project.mjs';
 
 const $=id=>document.getElementById(id);
 const clamp=n=>Math.max(0,Math.min(1,n));
@@ -134,10 +135,11 @@ export function setupVideoExport(api,{config,blobs}){
       for(let i=0;i<frames.length;i++){
         aborted(signal);const f=frames[i];
         await window.storyEditor.showFrame(f.key,f.stepIndex,Math.min(.8,f.duration/2));
-        if(!photos.has(f.scene.image))photos.set(f.scene.image,await imageFrom(f.scene.image,signal));
+        const image=imageForStep(f.scene,f.stepIndex);
+        if(!photos.has(image))photos.set(image,await imageFrom(image,signal));
         const overlay=await rasterOverlay(width,height,signal);
         const blank=f.step.style==='chapter-card'?await rasterOverlay(width,height,signal,{blankLine:true}):null;
-        prepared.push({photo:photos.get(f.scene.image),overlay,blank});
+        prepared.push({photo:photos.get(image),overlay,blank});
         $('video-progress').value=(i+1)/frames.length*25;
         $('video-status').textContent=`장면 준비 ${i+1} / ${frames.length}`;
       }

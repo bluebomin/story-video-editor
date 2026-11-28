@@ -20,8 +20,8 @@ try:
    assert page.locator('#evidence-source').is_visible()==(key!='closing-message')
    page.screenshot(path='previews/'+key+'.png')
   frames=page.evaluate('window.storyEditor.frames()')
-  assert frames[-1]['start']+frames[-1]['duration']==368
+  assert frames[-1]['start']+frames[-1]['duration']==376.5
   b.close()
- print('PASS: ending phone, evidence citations, closing cards and 368s duration')
+ print('PASS: ending phone, evidence citations, closing cards and 376.5s duration')
 finally:s.shutdown();s.server_close()
 

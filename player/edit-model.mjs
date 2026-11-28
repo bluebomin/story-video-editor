@@ -77,6 +77,7 @@ export function validateEdit(edit, project) {
       if (!Number.isFinite(s.duration) || s.duration < 0.1 || s.duration > 3600) throw new Error('표시 시간은 0.1~3600초입니다.');
       if (s.text !== undefined && typeof s.text !== 'string') throw new Error('자막은 문자열이어야 합니다.');
       if (s.speaker !== undefined && typeof s.speaker !== 'string') throw new Error('화자는 문자열이어야 합니다.');
+      if(s.image!==undefined&&(typeof s.image!=='string'||!s.image.trim()))throw new Error('대사별 사진 경로를 확인해 주세요.');
     }
     if(value.effects!==undefined) {
       const e=value.effects;

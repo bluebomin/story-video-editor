@@ -1,4 +1,4 @@
-import {loadProject} from './project.mjs';
+import {loadProject,imageForStep} from './project.mjs';
 import {allScenes,sceneKey,timeline,applyEdit,formatTime} from './edit-model.mjs';
 import {createEditor} from './editor.mjs';
 const $=id=>document.getElementById(id);
@@ -29,7 +29,8 @@ function updateClock(){
 }
 function paint(s,index){
   const step=s.steps[index];
-  if($('image').src!==s.image)$('image').src=s.image;
+  const image=imageForStep(s,index);
+  if($('image').src!==image)$('image').src=image;
   $('image').style.objectFit=s.fit??'contain';$('image').alt=s.title;
   const conversation=s.type==='chat'?s.chat:s.phoneOverlay;
   $('chat').hidden=!conversation;$('caption').hidden=!step.text||s.type==='chat';

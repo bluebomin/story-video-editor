@@ -43,6 +43,7 @@ try:
   page.get_by_label('tone.wav 음량 (0~1)',exact=True).fill('.25')
   page.get_by_label('tone.wav 음량 (0~1)',exact=True).dispatch_event('change')
   page.locator('#video-scope').select_option('chapter')
+  original_position=page.locator('#position').inner_text()
   with page.expect_download(timeout=120000) as pending:
    page.locator('#export-video').click()
    page.wait_for_function("document.getElementById('video-status').textContent.includes('영상 저장 중')")
@@ -59,7 +60,7 @@ try:
   assert page.locator('#video-download').is_visible()
   page.screenshot(path=str(out/'completed.png'))
   page.locator('#close-video').click()
-  assert page.locator('#position').inner_text().startswith('60 /')
+  assert page.locator('#position').inner_text()==original_position
   page.locator('#export-video').click();page.locator('#cancel-video').click()
   page.wait_for_function("document.getElementById('video-status').textContent.includes('취소했습니다')")
   assert page.locator('#close-video').is_visible()

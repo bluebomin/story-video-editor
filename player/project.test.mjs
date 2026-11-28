@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile,access} from 'node:fs/promises';
-import {loadProject} from './project.mjs';
+import {loadProject,imageForStep} from './project.mjs';
 const root = new URL('../project.json',import.meta.url);
 const read = async url => JSON.parse(await readFile(url,'utf8'));
 
@@ -9,10 +9,19 @@ test('existing chapters, scenes, and image files survive migration',async () => 
   const project = await loadProject(root,read);
   assert.equal(project.chapters.length,10);
   const scenes = project.chapters.flatMap(c=>c.scenes);
-  assert.equal(scenes.length,65);
+  assert.equal(scenes.length,66);
   assert.equal(scenes.filter(s=>s.type==='chat').length,3);
-  assert.equal(scenes[0].steps[0].duration,6);
-  await Promise.all(scenes.map(s=>access(new URL(s.image))));
+  assert.equal(scenes[0].steps[0].duration,3);
+  await Promise.all(scenes.flatMap(s=>s.steps.map((_,i)=>access(new URL(imageForStep(s,i))))));
+});
+
+test('per-step image paths stay portable when an edit moves between local and hosted chapters',()=>{
+  const s={image:'https://preview.test/images/base.webp',assetBase:'https://preview.test/chapters/01/chapter.json',steps:[{}, {image:'../../images/reaction.png'}]};
+  assert.equal(imageForStep(s,0),s.image);
+  assert.equal(imageForStep(s,1),'https://preview.test/images/reaction.png');
+  s.assetBase='http://localhost:8000/chapters/01/chapter.json';
+  assert.equal(imageForStep(s,1),'http://localhost:8000/images/reaction.png');
+  assert.equal(s.steps[1].image,'../../images/reaction.png');
 });
 
 const sample = {

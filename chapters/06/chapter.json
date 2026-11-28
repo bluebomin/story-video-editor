@@ -142,8 +142,8 @@
       "fit": "contain",
       "steps": [
         {
-          "speaker": "",
-          "text": "어머, 약을 안 먹고 있었네?",
+          "speaker": "엄마",
+          "text": "어머, 얘가 약을 안 먹고 있었네?",
           "duration": 3
         }
       ],

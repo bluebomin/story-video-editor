@@ -144,7 +144,7 @@ export async function createEditor(api, {restore=true}={}) {
   for(const id of ['edit-text','edit-speaker','edit-duration','edit-role']) $(id).oninput=()=>{$('save-state').textContent='현재 대사 적용을 눌러 주세요';};
   $('add-step').onclick=guard(()=>{
     api.pause();const {scene:s,stepIndex:i}=current();
-    s.steps.splice(i+1,0,{text:'',duration:5});
+    s.steps.splice(i+1,0,{text:'',duration:5,...(s.steps[i].image?{image:s.steps[i].image}:{})});
     if(s.type==='chat')s.chat.beats.splice(i,0,['student','새 메시지']);
     api.refresh();api.goto(sceneKey(s),i+1);persist();
   });
