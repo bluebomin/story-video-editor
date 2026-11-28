@@ -20,7 +20,7 @@ try:
   browser=p.chromium.launch(headless=True,**browser_options());page=browser.new_page(viewport={'width':1440,'height':960},accept_downloads=True)
   errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
   page.goto(f'http://127.0.0.1:{server.server_port}/');page.wait_for_function('window.storyEditor')
-  cases=[('ch01/shot-04',0,0),('ch01/shot-04',1,1),('ch01/shot-04',2,2),('ch01/shot-04',4,3),('ch01/walk-home-alone',0,4)]
+  cases=[('ch01/shot-04',0,0),('ch01/shot-04',1,1),('ch01/shot-04',2,2),('ch01/shot-04',3,3),('ch01/shot-04',4,3),('ch01/walk-home-alone',0,4)]
   for key,step,i in cases:
    page.evaluate('([key,step])=>window.storyEditor.showFrame(key,step)',[key,step])
    assert page.locator('#image').evaluate('(e)=>decodeURI(e.src)').endswith(photos[i].name)
