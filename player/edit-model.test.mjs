@@ -41,3 +41,19 @@ test('ZIP round-trips Korean JSON, binary audio, and catches damaged bytes',asyn
   const broken=new Uint8Array(await zip.arrayBuffer());broken[45]^=1;
   await assert.rejects(unpackBundle(new Blob([broken])));
 });
+
+test('scene order and effects survive save, apply and reject invalid orders atomically',()=>{
+  const p=project();p.chapters[0].scenes.push({chapter:'a',id:'second',steps:[{text:'second',duration:4}]});
+  const edit=snapshotProject(p);edit.order[0].keys.reverse();
+  edit.scenes['a/s'].effects={transition:'dissolve',motion:'zoom-in',duration:0.8};
+  applyEdit(p,edit);
+  assert.equal(p.chapters[0].scenes[0].id,'second');
+  assert.equal(timeline(p.chapters[0].scenes)[1].start,4);
+  assert.deepEqual(snapshotProject(p).order,edit.order);
+  assert.deepEqual(p.chapters[0].scenes[1].effects,edit.scenes['a/s'].effects);
+  const bad=structuredClone(edit);bad.order[0].keys=['a/s','a/s'];
+  assert.throws(()=>applyEdit(p,bad),/순서/);
+  assert.equal(p.chapters[0].scenes[0].id,'second');
+  bad.order=edit.order;bad.scenes['a/s'].effects.duration=NaN;
+  assert.throws(()=>applyEdit(p,bad),/효과/);
+});

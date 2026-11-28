@@ -81,6 +81,10 @@ export async function createEditor(api, {restore=true}={}) {
     $('edit-text').disabled=intro;
     $('edit-text').value=chat?(intro?'':s.chat.beats[i-1][1]):step.text??'';
     $('edit-duration').value=step.duration;
+    $('effect-transition').value=s.effects?.transition??'none';
+    $('effect-duration').value=s.effects?.duration??0.6;
+    $('effect-motion').value=s.effects?.motion??'none';
+    document.querySelectorAll('.scene-card').forEach(card=>card.setAttribute('aria-current',String(card.dataset.key===sceneKey(s))));
     $('delete-step').disabled=s.steps.length===1 || intro;
     $('add-step').disabled=false;
   }
@@ -93,6 +97,47 @@ export async function createEditor(api, {restore=true}={}) {
     api.refresh();persist();message('현재 대사와 표시 시간을 적용했습니다.');
   }
   const guard=fn=>async()=>{try{await fn();}catch(e){message(e.message);}};
+  function moveScene(key,targetKey) {
+    const chapter=api.project.chapters.find(c=>c.scenes.some(s=>sceneKey(s)===key));
+    const from=chapter?.scenes.findIndex(s=>sceneKey(s)===key),to=chapter?.scenes.findIndex(s=>sceneKey(s)===targetKey);
+    if(from===undefined||from<0||to<0||from===to)return;
+    api.pause();const [s]=chapter.scenes.splice(from,1);chapter.scenes.splice(to,0,s);
+    api.refresh();api.goto(key,0);persist();message('장면과 연결된 자막·시간을 함께 이동했습니다. 음악은 기존 영상 시작 시간을 유지합니다.');
+  }
+  function sceneStrip() {
+    $('scene-strip').replaceChildren();
+    for(const c of api.project.chapters) {
+      const group=document.createElement('section');group.className='scene-group';
+      const title=document.createElement('strong');title.textContent=c.title;group.append(title);
+      const row=document.createElement('div');row.className='scene-row';group.append(row);
+      c.scenes.forEach((s,i)=>{
+        const card=document.createElement('div');card.className='scene-card';card.draggable=true;card.dataset.key=sceneKey(s);
+        const choose=document.createElement('button');choose.className='scene-choose';choose.title=s.title;
+        const image=document.createElement('img');image.src=s.image;image.alt='';image.loading='lazy';image.draggable=false;
+        const label=document.createElement('span');label.textContent=(i+1)+'. '+s.title;
+        choose.append(image,label);choose.onclick=()=>{api.pause();api.goto(sceneKey(s),0);};card.append(choose);
+        const actions=document.createElement('div');actions.className='scene-move';
+        for(const [delta,text] of [[-1,'←'],[1,'→']]) {
+          const button=document.createElement('button');button.textContent=text;button.setAttribute('aria-label',s.title+(delta<0?' 앞으로 이동':' 뒤로 이동'));button.disabled=i+delta<0||i+delta>=c.scenes.length;
+          button.onclick=()=>moveScene(sceneKey(s),sceneKey(c.scenes[i+delta]));actions.append(button);
+        }
+        card.append(actions);
+        card.ondragstart=e=>{e.dataTransfer.setData('text/plain',sceneKey(s));e.dataTransfer.effectAllowed='move';card.classList.add('dragging');};
+        card.ondragend=()=>{document.querySelectorAll('.scene-card').forEach(n=>n.classList.remove('dragging','drop-target'));};
+        card.ondragover=e=>{e.preventDefault();e.dataTransfer.dropEffect='move';card.classList.add('drop-target');};
+        card.ondragleave=()=>card.classList.remove('drop-target');
+        card.ondrop=e=>{e.preventDefault();card.classList.remove('drop-target');const key=e.dataTransfer.getData('text/plain');if(!c.scenes.some(s=>sceneKey(s)===key)){message('같은 챕터 안에서 이동해 주세요.');return;}moveScene(key,sceneKey(s));};
+        row.append(card);
+      });
+      $('scene-strip').append(group);
+    }
+  }
+  $('apply-effects').onclick=guard(()=>{
+    const s=current().scene,effects={transition:$('effect-transition').value,duration:Number($('effect-duration').value),motion:$('effect-motion').value};
+    const edit=config();edit.scenes[sceneKey(s)].effects=effects;validateEdit(edit,api.project);
+    api.pause();s.effects=effects;api.refresh();api.goto(sceneKey(s),0);persist();message('장면 효과를 적용했습니다. 처음부터 보기로 확인하세요.');
+  });
+  $('preview-effects').onclick=()=>{api.pause();api.goto(sceneKey(current().scene),0);$('play').click();};
   $('apply-step').onclick=guard(applyStep);
   for(const id of ['edit-text','edit-speaker','edit-duration','edit-role']) $(id).oninput=()=>{$('save-state').textContent='현재 대사 적용을 눌러 주세요';};
   $('add-step').onclick=guard(()=>{
@@ -208,7 +253,7 @@ export async function createEditor(api, {restore=true}={}) {
   }
   audioList();selection();$('save-state').textContent='이 브라우저에 자동 저장';
   return {
-    selection,config,importProject,prepareEdit:updateDraft,retime:audioTimeline,
+    selection,config,importProject,prepareEdit:updateDraft,retime:()=>{audioTimeline();sceneStrip();},
     audioState:()=>clips.map(c=>({id:c.id,ready:media.has(c.id),paused:media.get(c.id)?.audio.paused,currentTime:media.get(c.id)?.audio.currentTime})),
     sync(time,playing,speed) {
       for(const clip of clips) {

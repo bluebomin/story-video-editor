@@ -9,8 +9,8 @@ export function timeline(scenes) {
   }));
 }
 export function snapshotProject(project, audio = []) {
-  return {version:1, revision:project.revision??null, title:project.title, scenes:Object.fromEntries(allScenes(project).map(s => [
-    sceneKey(s), {steps:structuredClone(s.steps), ...(s.type === 'chat' ? {beats:structuredClone(s.chat.beats)} : {})}
+  return {version:1, order:project.chapters.map(c=>({chapter:c.id??c.scenes[0]?.chapter,keys:c.scenes.map(sceneKey)})), revision:project.revision??null, title:project.title, scenes:Object.fromEntries(allScenes(project).map(s => [
+    sceneKey(s), {steps:structuredClone(s.steps), ...(s.effects?{effects:structuredClone(s.effects)}:{}), ...(s.type === 'chat' ? {beats:structuredClone(s.chat.beats)} : {})}
   ])), audio:structuredClone(audio)};
 }
 // Preserve personal edits to unaffected scenes while accepting revised defaults.
@@ -26,7 +26,11 @@ export function migrateEdit(edit, project, previous) {
     if(JSON.stringify(old)!==JSON.stringify(next)){conflicts.push(key);continue;}
     scenes[key]=value;
   }
-  const migrated={...edit,revision:project.revision??null,scenes};
+  const order=edit.order?current.order.map(c=>{
+    const old=edit.order.find(o=>o.chapter===c.chapter)?.keys??[];
+    return {...c,keys:[...old.filter(k=>c.keys.includes(k)),...c.keys.filter(k=>!old.includes(k))]};
+  }):undefined;
+  const migrated={...edit,revision:project.revision??null,scenes,...(order?{order}:{})};
   validateEdit(migrated,project);
   return {edit:migrated,conflicts};
 }
@@ -42,8 +46,21 @@ export function validateEdit(edit, project) {
       if (s.text !== undefined && typeof s.text !== 'string') throw new Error('자막은 문자열이어야 합니다.');
       if (s.speaker !== undefined && typeof s.speaker !== 'string') throw new Error('화자는 문자열이어야 합니다.');
     }
-    if (scene.type === 'chat' && (!Array.isArray(value.beats) || value.beats.length+1 !== value.steps.length ||
+    if(value.effects!==undefined) {
+      const e=value.effects;
+      if(!e||!['none','fade','dissolve'].includes(e.transition)||!['none','zoom-in','zoom-out'].includes(e.motion)||!Number.isFinite(e.duration)||e.duration<0.1||e.duration>5)throw new Error('효과 종류와 길이(0.1~5초)를 확인해 주세요.');
+    }
+    if (scene.type === 'chat'  && (!Array.isArray(value.beats) || value.beats.length+1 !== value.steps.length ||
       value.beats.some(b => !Array.isArray(b) || !['student','ai','date'].includes(b[0]) || typeof b[1] !== 'string'))) throw new Error('채팅 대사 형식 확인: ' + key);
+  }
+  if(edit.order!==undefined) {
+    if(!Array.isArray(edit.order)||edit.order.length!==project.chapters.length)throw new Error('장면 순서 형식 확인');
+    const seen=new Set();
+    for(const entry of edit.order) {
+      const chapter=project.chapters.find(c=>(c.id??c.scenes[0]?.chapter)===entry.chapter);
+      if(!chapter||seen.has(entry.chapter)||!Array.isArray(entry.keys)||entry.keys.length!==chapter.scenes.length||new Set(entry.keys).size!==entry.keys.length||entry.keys.some(k=>!chapter.scenes.some(s=>sceneKey(s)===k)))throw new Error('챕터 안의 장면 순서를 확인해 주세요.');
+      seen.add(entry.chapter);
+    }
   }
   const ids = new Set();
   for (const clip of edit.audio) {
@@ -56,10 +73,15 @@ export function validateEdit(edit, project) {
 }
 export function applyEdit(project, edit) {
   validateEdit(edit,project);
+  if(edit.order)for(const entry of edit.order) {
+    const c=project.chapters.find(c=>(c.id??c.scenes[0]?.chapter)===entry.chapter);
+    const byKey=new Map(c.scenes.map(s=>[sceneKey(s),s]));c.scenes=entry.keys.map(k=>byKey.get(k));
+  }
   for (const s of allScenes(project)) {
     const value = edit.scenes[sceneKey(s)];
     if (!value) continue;
     s.steps = structuredClone(value.steps);
+    if(value.effects)s.effects=structuredClone(value.effects);else delete s.effects;
     if (s.type === 'chat') s.chat.beats = structuredClone(value.beats);
   }
 }

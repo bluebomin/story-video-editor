@@ -29,6 +29,8 @@
       <div class="timeline-heading"><strong id="timecode">00:00.0 / 00:00.0</strong><span id="save-state">편집 준비 중</span></div>
       <input id="scrubber" type="range" min="0" max="1" step="0.05" value="0" aria-label="영상 시간 이동">
       <div id="chapter-track" aria-label="챕터 시간표"></div>
+      <p class="scene-strip-help">장면 순서 · 같은 챕터 안에서 썸네일을 끌어 이동하세요.</p>
+      <div id="scene-strip" aria-label="장면 순서 편집"></div>
       <div id="audio-track" aria-label="음악 배치 시간표"></div>
       <div class="playback-settings">
         <label>재생 범위 <select id="chapters"><option value="all">전체 챕터</option></select></label>
@@ -45,7 +47,7 @@
       <small>자막과 음악 편집은 이 브라우저에 자동 저장됩니다. 팀원에게는 음악 포함 프로젝트 ZIP을 보내 주세요.</small>
     </nav>
     <aside id="editor" aria-label="영상 편집">
-      <header><span class="eyebrow">STORY CUT · EDITOR</span><h2>장면과 소리</h2><p>사진은 그대로, 대사와 리듬을 편집해요.</p></header>
+      <header><span class="eyebrow">STORY CUT · EDITOR</span><h2>장면과 소리</h2><p>장면 순서와 움직임, 대사와 리듬을 편집해요.</p></header>
       <div class="project-actions">
         <button id="export-bundle">프로젝트 ZIP 저장</button>
         <label class="file-button">프로젝트 불러오기<input id="import-project" type="file" accept=".zip,.json" hidden></label>
@@ -61,6 +63,14 @@
         <label>대사 <textarea id="edit-text" rows="4" placeholder="빈칸이면 사진만 표시"></textarea></label>
         <label>표시 시간 (초)<input id="edit-duration" type="number" min="0.1" max="3600" step="0.1" value="5"></label>
         <div class="edit-buttons"><button id="apply-step">현재 대사 적용</button><button id="add-step">뒤에 대사 추가</button><button id="delete-step">현재 대사 삭제</button></div>
+      </section>
+      <section class="editor-section">
+        <h3>장면 효과</h3>
+        <label>시작 전환<select id="effect-transition"><option value="none">없음</option><option value="fade">페이드 (검정에서 나타남)</option><option value="dissolve">디졸브 (앞 장면과 겹치기)</option></select></label>
+        <label>전환 길이 (초)<input id="effect-duration" type="number" min="0.1" max="5" step="0.1" value="0.6"></label>
+        <label>사진 움직임<select id="effect-motion"><option value="none">없음</option><option value="zoom-in">천천히 확대</option><option value="zoom-out">천천히 축소</option></select></label>
+        <div class="edit-buttons"><button id="apply-effects">효과 적용</button><button id="preview-effects">장면 처음부터 보기</button></div>
+        <p class="editor-note">전환은 장면 시작에 적용되며 장면 길이를 늘리지 않습니다. 확대·축소는 사진에만 적용됩니다. 자막·음악은 함께 확대되지 않습니다.</p>
       </section>
       <section class="editor-section">
         <div class="section-title"><h3>02 / 음악 · 효과음</h3><span id="audio-count">0 clips</span></div>

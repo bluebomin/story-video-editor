@@ -129,25 +129,44 @@ def render(args):
                     raise ValueError("No frames in selected chapter")
                 offset = frames[0]["start"]
                 total, concat = 0, []
-                for n, frame in enumerate(frames):
-                    duration = frame["duration"]
+                animated = page.evaluate("window.storyEditor.hasEffects()")
+                if animated:
+                    # Sample the same deterministic timeline as preview, at output FPS.
+                    total = sum(f["duration"] for f in frames)
                     if args.limit_seconds:
-                        duration = min(duration, args.limit_seconds - total)
-                    if duration <= 0:
-                        break
-                    page.evaluate("f => window.storyEditor.showFrame(f.key, f.stepIndex)", frame)
-                    name = f"frame-{n:05}.png"
-                    page.locator("#stage").screenshot(path=str(folder / name), animations="disabled")
-                    concat += [f"file '{name}'", f"duration {duration:.6f}"]
-                    total += duration
-                    print(f"Frame {n+1}: {total:.1f}s", flush=True)
-                    if args.limit_seconds and total >= args.limit_seconds:
-                        break
+                        total = min(total, args.limit_seconds)
+                    count = math.ceil(total * args.fps)
+                    # Chapter frames remain contiguous because reordering stays in a chapter.
+                    for n in range(count):
+                        instant = n / args.fps
+                        page.evaluate("t => window.storyEditor.showTime(t)", offset + instant)
+                        name = f"frame-{n:07}.png"
+                        page.locator("#stage").screenshot(path=str(folder / name), animations="disabled")
+                        duration = min(1 / args.fps, total - instant)
+                        concat += [f"file '{name}'", f"duration {duration:.9f}"]
+                        if n % args.fps == 0:
+                            print(f"Rendering effects: {instant:.1f} / {total:.1f}s", flush=True)
+                else:
+                    for n, frame in enumerate(frames):
+                        duration = frame["duration"]
+                        if args.limit_seconds:
+                            duration = min(duration, args.limit_seconds - total)
+                        if duration <= 0:
+                            break
+                        page.evaluate("f => window.storyEditor.showFrame(f.key, f.stepIndex)", frame)
+                        name = f"frame-{n:05}.png"
+                        page.locator("#stage").screenshot(path=str(folder / name), animations="disabled")
+                        concat += [f"file '{name}'", f"duration {duration:.9f}"]
+                        total += duration
+                        print(f"Frame {n+1}: {total:.1f}s", flush=True)
+                        if args.limit_seconds and total >= args.limit_seconds:
+                            break
                 browser.close()
         finally:
             server.shutdown()
             server.server_close()
         concat.append(concat[-2])
+        concat = [line + "\noption framerate " + str(args.fps) if line.startswith("file ") else line for line in concat]
         (folder / "frames.txt").write_text("\n".join(concat), encoding="utf-8")
         ffmpeg = imageio_ffmpeg.get_ffmpeg_exe()
         visual = folder / "visual.mp4"

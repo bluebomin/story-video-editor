@@ -23,6 +23,8 @@ Chrome이나 Edge가 없으면 `python -m playwright install chromium`도 실행
 ## 주요 기능
 
 - 챕터별 사진·채팅 재생과 자막·표시 시간 편집
+- 썸네일 드래그로 챕터 내 장면 순서 변경
+- 페이드·디졸브 전환과 사진 확대·축소 효과
 - 음악·효과음 구간과 음량 편집
 - 브라우저 자동 저장과 음악 포함 프로젝트 ZIP 공유
 - Python과 FFmpeg를 통한 MP4 출력

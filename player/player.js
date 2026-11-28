@@ -3,6 +3,7 @@ import {allScenes,sceneKey,timeline,applyEdit,formatTime} from './edit-model.mjs
 import {createEditor} from './editor.mjs';
 const $=id=>document.getElementById(id);
 let project, scenes=[], frames=[], editor, sceneIndex=0, stepIndex=0, playing=false, elapsed=0, anchor=0, timer;
+let effectOverlay, effectKey;
 const exportMode=new URLSearchParams(location.search).has('export');
 const scene=()=>scenes[sceneIndex];
 const speed=()=>Number($('speed').value)||1;
@@ -22,11 +23,12 @@ function schedule(){clearTimeout(timer);if(playing)timer=setTimeout(next,Math.ma
 function addMessage([role,text]){const n=document.createElement('div');n.className=role==='date'?'time-divider':'bubble '+role;n.textContent=text;$('messages').append(n);}
 function updateClock(){
   if(!scenes.length)return;
+  updateEffects();
   const t=time();$('timecode').textContent=formatTime(t)+' / '+formatTime(total());$('scrubber').value=t;
   editor?.sync(t,playing,speed());
 }
-function render(){
-  const s=scene(),step=s.steps[stepIndex];
+function paint(s,index){
+  const step=s.steps[index];
   if($('image').src!==s.image)$('image').src=s.image;
   $('image').style.objectFit=s.fit??'contain';$('image').alt=s.title;
   $('chat').hidden=s.type!=='chat';$('caption').hidden=!step.text||s.type==='chat';
@@ -35,9 +37,43 @@ function render(){
     const rect=s.screen??{left:37.03,top:6.56,width:25.67,height:86.58};
     for(const key of ['left','top','width','height'])$('chat').style[key]=rect[key]+'%';
     $('clock').textContent=s.chat.time;$('messages').replaceChildren();
-    [...s.chat.history,...s.chat.beats.slice(0,stepIndex)].forEach(addMessage);
+    [...s.chat.history,...s.chat.beats.slice(0,index)].forEach(addMessage);
     $('messages').scrollTop=$('messages').scrollHeight;
   }
+}
+function sceneDuration(s){return s.steps.reduce((n,step)=>n+step.duration,0);}
+function motion(s,t){
+  const p=Math.max(0,Math.min(1,t/sceneDuration(s)));
+  const mode=s.effects?.motion;
+  $('image').style.transform='scale('+(mode==='zoom-in'?1+0.12*p:mode==='zoom-out'?1.12-0.12*p:1)+')';
+}
+function updateEffects(){
+  if(!scenes.length)return;
+  const s=scene(),t=s.steps.slice(0,stepIndex).reduce((n,step)=>n+step.duration,0)+progress();
+  motion(s,t);
+  if(effectOverlay){const d=Math.min(s.effects?.duration??0.6,sceneDuration(s));effectOverlay.style.opacity=String(Math.max(0,1-t/d));effectOverlay.hidden=t>=d;}
+}
+function cloneVisual(node){
+  const copy=node.cloneNode(false),style=getComputedStyle(node);
+  copy.removeAttribute('id');
+  for(const key of style)copy.style.setProperty(key,style.getPropertyValue(key));
+  for(const child of node.childNodes)copy.append(child.nodeType===1?cloneVisual(child):child.cloneNode());
+  return copy;
+}
+function prepareEffects(){
+  const s=scene(),key=sceneKey(s);
+  if(effectKey===key)return;
+  effectKey=key;effectOverlay?.remove();effectOverlay=null;
+  if(!s.effects||s.effects.transition==='none')return;
+  const overlay=document.createElement('div');overlay.className='effect-overlay';overlay.setAttribute('aria-hidden','true');
+  if(s.effects.transition==='dissolve'&&sceneIndex>0){
+    const previous=scenes[sceneIndex-1];paint(previous,previous.steps.length-1);motion(previous,sceneDuration(previous));
+    for(const id of ['image','chat','caption'])overlay.append(cloneVisual($(id)));
+  }
+  effectOverlay=overlay;$('stage').append(overlay);
+}
+function render(){
+  const s=scene();prepareEffects();paint(s,stepIndex);
   $('scenes').value=sceneIndex;$('position').textContent=(sceneIndex+1)+' / '+scenes.length+' · '+(stepIndex+1)+' / '+s.steps.length;
   editor?.selection();updateClock();schedule();
 }
@@ -51,6 +87,7 @@ function next(){
 function previous(){if(stepIndex>0)move(sceneIndex,stepIndex-1);else if(sceneIndex>0)move(sceneIndex-1,scenes[sceneIndex-1].steps.length-1);}
 function clean(){const hidden=!$('controls').hidden;$('controls').hidden=hidden;$('screen').classList.toggle('clean',hidden);document.activeElement?.blur();}
 function rebuild(){
+  effectKey=null;
   frames=timeline(allScenes(project));$('scrubber').max=total();
   scenes=allScenes(project).filter(s=>$('chapters').value==='all'||s.chapter===$('chapters').value);
   sceneIndex=Math.min(sceneIndex,scenes.length-1);stepIndex=Math.min(stepIndex,scene().steps.length-1);
@@ -62,7 +99,7 @@ function rebuild(){
   }
   editor?.retime();
 }
-function refresh(){playing=false;clearTimeout(timer);editor?.stop();$('play').textContent='자동 재생';elapsed=0;rebuild();render();}
+function refresh(){effectKey=null;playing=false;clearTimeout(timer);editor?.stop();$('play').textContent='자동 재생';elapsed=0;rebuild();render();}
 function selectChapter(){setPlaying(false);sceneIndex=0;stepIndex=0;elapsed=0;rebuild();render();}
 function seek(target){
   setPlaying(false);const t=Math.max(0,Math.min(Number(target),total()-.001));
@@ -97,11 +134,14 @@ async function init(){
     const fn=actions[e.key.length===1?e.key.toLowerCase():e.key];if(fn){e.preventDefault();fn();}
   });
   $('image').onerror=()=>{setPlaying(false);$('error').hidden=false;$('error').textContent='사진 경로를 확인해 주세요.';};$('image').onload=()=>{$('error').hidden=true;};
-  let last=0;function tick(t){if(t-last>80){updateClock();last=t;}requestAnimationFrame(tick);}requestAnimationFrame(tick);
+  window.addEventListener('resize',()=>{effectKey=null;render();});
+  let last=0;function tick(t){if(t-last>80){updateClock();last=t;}else updateEffects();requestAnimationFrame(tick);}requestAnimationFrame(tick);
   window.storyEditor={
     frames:()=>timeline(allScenes(project)),config:()=>editor.config(),audioState:()=>editor.audioState(),
     async applyProject(edit){setPlaying(false);applyEdit(project,await editor.prepareEdit(edit));$('chapters').value='all';sceneIndex=0;stepIndex=0;elapsed=0;rebuild();render();},
-    async showFrame(key,step){setPlaying(false);goto(key,step);await $('image').decode();await document.fonts.ready;await new Promise(requestAnimationFrame);},
+    async showFrame(key,step,offset=0){setPlaying(false);goto(key,step);elapsed=offset;updateEffects();await $('image').decode();await document.fonts.ready;await new Promise(requestAnimationFrame);},
+    async showTime(t){seek(t);await $('image').decode();if(effectOverlay)await Promise.all([...effectOverlay.querySelectorAll('img')].map(i=>i.decode()));await document.fonts.ready;await new Promise(requestAnimationFrame);},
+    hasEffects:()=>allScenes(project).some(s=>s.effects&&(s.effects.transition!=='none'||s.effects.motion!=='none')),
     importFile:file=>editor.importProject(file)
   };
   if(exportMode){$('chapters').value='all';selectChapter();$('controls').hidden=true;$('screen').classList.add('clean');}
