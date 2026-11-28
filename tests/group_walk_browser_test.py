@@ -14,7 +14,7 @@ class Quiet(StoryHandler):
 server=ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(Path.cwd())))
 threading.Thread(target=server.serve_forever,daemon=True).start()
 out=Path('previews/group-walk');out.mkdir(parents=True,exist_ok=True)
-photos=[Path('사진/모둠 책상과 홀로 남은 손-3.png')]+[Path('사진/모둠과하교-20261128')/n for n in ['08A_조심스럽게_의견을_말하다.png','08B_차갑게_선을_긋는_친구들.png','08C_손을_거두고_사과하다.png','09_혼자_눈물을_닦으며_하교하다.png']]
+photos=[Path('사진/모둠 책상과 홀로 남은 손-3.png')]+[Path('사진/모둠과하교-20261128')/n for n in ['08A_조심스럽게_의견을_말하다.png','08B_차갑게_선을_긋는_친구들.png','08C_손을_거두고_사과하다.png','09_혼자_눈물을_닦으며_하교하다-v2.png']]
 try:
  with sync_playwright() as p:
   browser=p.chromium.launch(headless=True,**browser_options());page=browser.new_page(viewport={'width':1440,'height':960},accept_downloads=True)
