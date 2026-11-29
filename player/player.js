@@ -1,6 +1,7 @@
 import {loadProject,imageForStep} from './project.mjs';
 import {allScenes,sceneKey,timeline,applyEdit,formatTime} from './edit-model.mjs';
 import {createEditor} from './editor.mjs';
+import {cloneVisual} from './visual-clone.mjs';
 const $=id=>document.getElementById(id);
 let project, scenes=[], frames=[], editor, sceneIndex=0, stepIndex=0, playing=false, elapsed=0, anchor=0, timer;
 let effectOverlay, effectKey;
@@ -67,13 +68,6 @@ function updateEffects(){
     $('caption').style.opacity=Math.min(1,Math.max(0,(step.duration-p)/fade));
     $('line').style.opacity=!playing&&!exportMode&&p===0?1:Math.min(1,p/Math.min(.3,step.duration/2));
   }
-}
-function cloneVisual(node){
-  const copy=node.cloneNode(false),style=getComputedStyle(node);
-  copy.removeAttribute('id');
-  for(const key of style)copy.style.setProperty(key,style.getPropertyValue(key));
-  for(const child of node.childNodes)copy.append(child.nodeType===1?cloneVisual(child):child.cloneNode());
-  return copy;
 }
 function prepareEffects(){
   const s=scene(),key=sceneKey(s);

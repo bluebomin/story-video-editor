@@ -1,5 +1,6 @@
 import {allScenes,sceneKey,timeline,formatTime} from './edit-model.mjs';
 import {imageForStep} from './project.mjs';
+import {cloneVisual} from './visual-clone.mjs';
 
 const $=id=>document.getElementById(id);
 const clamp=n=>Math.max(0,Math.min(1,n));
@@ -22,21 +23,6 @@ function imageFrom(url,signal){
   });
 }
 // Preserve the current layout (including scrolled chat history) without capturing editor controls.
-function inlineNode(node){
-  if(node.nodeType!==1)return node.cloneNode();
-  const copy=node.cloneNode(false),style=getComputedStyle(node);
-  copy.removeAttribute('id');
-  for(const key of style)copy.style.setProperty(key,style.getPropertyValue(key));
-  for(const child of node.childNodes){
-    const cloned=inlineNode(child);
-    if(node.scrollTop&&cloned.nodeType===1){
-      const transform=cloned.style.transform;
-      cloned.style.transform=`translateY(${-node.scrollTop}px) ${transform==='none'?'':transform}`;
-    }
-    copy.append(cloned);
-  }
-  return copy;
-}
 export async function rasterOverlay(width,height,signal,{blankLine=false}={}){
   const stage=$('stage'),w=stage.clientWidth,h=stage.clientHeight;
   const root=document.createElement('div');
@@ -44,7 +30,7 @@ export async function rasterOverlay(width,height,signal,{blankLine=false}={}){
   root.style.cssText=`position:relative;width:${w}px;height:${h}px;overflow:hidden;background:transparent`;
   for(const id of ['chat','caption','evidence-source']){
     const node=$(id);if(node.hidden)continue;
-    const copy=inlineNode(node);
+    const copy=cloneVisual(node);
     if(id==='caption'){
       copy.style.opacity='1';
       const line=copy.querySelector('p');if(line)line.style.opacity=blankLine?'0':'1';

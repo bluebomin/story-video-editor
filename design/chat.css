@@ -3,7 +3,9 @@ body { margin: 0; min-height: 100dvh; display: grid; place-items: center; overfl
 .stage { position: relative; width: min(100vw, 177.683dvh); aspect-ratio: 1672 / 941; overflow: hidden; background: #262039; }
 .art { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .phone { position: absolute; top: 6.56%; left: 37.03%; width: 25.67%; height: 86.58%; border-radius: 10% / 5%; overflow: hidden; container-type: inline-size; color-scheme: dark; color: #e6dee9; background: #201a2b; }
-.chat-app { height: 100%; display: flex; flex-direction: column; }
+.chat-app { height: 100%; min-width: 0; overflow: hidden; display: flex; flex-direction: column; }
+.status, .chat-title, .time-divider { flex-shrink: 0; }
+.composer > :last-child { flex-shrink: 0; }
 .status { display: flex; justify-content: space-between; align-items: center; padding: 3.4cqw 7cqw 1.5cqw; color: #baafc6; font: 600 3.2cqw system-ui, sans-serif; }
 .battery { display: block; width: 4.8cqw; height: 2.4cqw; border: .33cqw solid #9588a3; border-radius: .65cqw; background: linear-gradient(90deg, #9588a3 78%, transparent 78%) content-box; padding: .2cqw; }
 .chat-title { display: flex; align-items: center; gap: 1.8cqw; padding: 2.8cqw 6.5cqw 3.2cqw; border-bottom: .22cqw solid #3b3146; }
