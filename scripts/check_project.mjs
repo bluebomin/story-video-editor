@@ -13,5 +13,10 @@ const release=await read(new URL(`releases/${p.release}/editor.json`,root));
 const entries=await unpackBundle(new Blob([await readFile(new URL(`exports/${p.release}.zip`,root))]));
 if(JSON.stringify(release)!==JSON.stringify(edit)||JSON.stringify(JSON.parse(await entries.get('editor.json').text()))!==JSON.stringify(edit))throw Error('Release JSON/ZIP differs from current source');
 await Promise.all(allScenes(p).flatMap(s=>s.steps.map((_,i)=>access(fileURLToPath(imageForStep(s,i))))));
+for(const clip of edit.audio){
+ const data=await readFile(new URL(clip.file,root));
+ const bundled=entries.get(clip.file);
+ if(!bundled||!Buffer.from(await bundled.arrayBuffer()).equals(data))throw Error('Missing or mismatched bundled audio: '+clip.file);
+}
 const frames=timeline(allScenes(p));if(manifest.duration!==frames.at(-1).start+frames.at(-1).duration)throw Error('Duration mismatch');
 console.log(`PASS: chapters = editor.json = release ZIP; ${manifest.sceneCount} scenes, ${manifest.duration}s, ${manifest.revision}`);

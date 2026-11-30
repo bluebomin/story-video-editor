@@ -72,6 +72,13 @@
         <div class="edit-buttons"><button id="apply-step">현재 대사 적용</button><button id="add-step">뒤에 대사 추가</button><button id="delete-step">현재 대사 삭제</button></div>
       </section>
       <section class="editor-section">
+        <h3>출처 · 참고자료</h3>
+        <label>출처 문구<textarea id="edit-citation-label" rows="3" placeholder="화면 아래 표시할 출처 · 비우면 숨김"></textarea></label>
+        <label>출처 링크<input id="edit-citation-url" type="url" placeholder="https://… (선택)"></label>
+        <div class="edit-buttons"><button id="apply-citation" type="button">출처 적용</button></div>
+        <p class="editor-note">현재 장면 전체에 적용됩니다. 줄바꿈도 표시되며 영상과 프로젝트 ZIP에 함께 저장됩니다.</p>
+      </section>
+      <section class="editor-section">
         <h3>장면 효과</h3>
         <label>시작 전환<select id="effect-transition"><option value="none">없음</option><option value="fade">페이드 (검정에서 나타남)</option><option value="dissolve">디졸브 (앞 장면과 겹치기)</option></select></label>
         <label>전환 길이 (초)<input id="effect-duration" type="number" min="0.1" max="5" step="0.1" value="0.6"></label>

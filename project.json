@@ -77,8 +77,8 @@
       "enabled": true
     }
   ],
-  "revision": "final1-sync-20261128-v19",
-  "previousDefaults": "data/base-before-final1-sync-20261128-v19.json",
+  "revision": "final1-user-20261130-v21",
+  "previousDefaults": "data/base-before-final1-user-20261130-v21.json",
   "previousDefaultsByRevision": {
     "legacy": "data/base-before-feedback-20261128.json",
     "feedback-20261128-v3": "data/base-before-user-merge-20261128.json",
@@ -90,8 +90,152 @@
     "integer-timing-20261128-v13": "data/base-before-ending-order-20261128.json",
     "ending-order-20261128-v14": "data/base-before-group-walk-20261128.json",
     "group-walk-20261128-v16": "data/base-before-final1-20261128.json",
-    "final1-20261128-v17": "data/base-before-final1-sync-20261128-v19.json"
+    "final1-20261128-v17": "data/base-before-final1-sync-20261128-v19.json",
+    "final1-sync-20261128-v19": "data/base-before-final1-soundtrack-20261129-v20.json",
+    "final1-soundtrack-20261129-v20": "data/base-before-final1-user-20261130-v21.json"
   },
   "release": "최종본1",
-  "contentVersion": "2026-11-28 23:24"
+  "contentVersion": "2026-11-30 10:38",
+  "audio": [
+    {
+      "id": "bgm-isolation",
+      "file": "audio/bgm-isolation.mp3",
+      "name": "BGM · 고립감 / Gymnopedie No. 1",
+      "start": 0,
+      "in": 0,
+      "out": 100.8,
+      "volume": 0.55,
+      "sourceDuration": 100.8
+    },
+    {
+      "id": "bgm-ai-comfort",
+      "file": "audio/bgm-ai-comfort.mp3",
+      "name": "BGM · AI의 위로 / Touching Moments Two - Higher",
+      "start": 99.5,
+      "in": 0,
+      "out": 78,
+      "volume": 0.48,
+      "sourceDuration": 78
+    },
+    {
+      "id": "bgm-dependence",
+      "file": "audio/bgm-dependence.mp3",
+      "name": "BGM · 의존과 불안 / Long Note Two",
+      "start": 175.5,
+      "in": 0,
+      "out": 65,
+      "volume": 0.42,
+      "sourceDuration": 65
+    },
+    {
+      "id": "bgm-confrontation",
+      "file": "audio/bgm-confrontation.mp3",
+      "name": "BGM · 현실과 마주함 / Gymnopedie No. 1",
+      "start": 243.5,
+      "in": 0,
+      "out": 18.5,
+      "volume": 0.4,
+      "sourceDuration": 18.5
+    },
+    {
+      "id": "bgm-recovery",
+      "file": "audio/bgm-recovery.mp3",
+      "name": "BGM · 상담과 새 친구 / Almost New",
+      "start": 260.5,
+      "in": 0,
+      "out": 68,
+      "volume": 0.55,
+      "sourceDuration": 68
+    },
+    {
+      "id": "bgm-ending",
+      "file": "audio/bgm-ending.mp3",
+      "name": "BGM · 근거와 마지막 메시지 / Almost New",
+      "start": 328,
+      "in": 0,
+      "out": 53,
+      "volume": 0.32,
+      "sourceDuration": 53
+    },
+    {
+      "id": "sfx-1",
+      "file": "audio/sfx-tap.wav",
+      "name": "SFX · 휴대폰 · AI 열기",
+      "start": 103.7,
+      "in": 0,
+      "out": 0.8,
+      "volume": 0.32,
+      "sourceDuration": 0.8
+    },
+    {
+      "id": "sfx-2",
+      "file": "audio/sfx-message.wav",
+      "name": "SFX · AI 첫 답장",
+      "start": 110.5,
+      "in": 0,
+      "out": 0.8,
+      "volume": 0.24,
+      "sourceDuration": 0.8
+    },
+    {
+      "id": "sfx-3",
+      "file": "audio/sfx-message.wav",
+      "name": "SFX · AI가 기억한 답장",
+      "start": 163.5,
+      "in": 0,
+      "out": 0.8,
+      "volume": 0.22,
+      "sourceDuration": 0.8
+    },
+    {
+      "id": "sfx-4",
+      "file": "audio/sfx-message.wav",
+      "name": "SFX · AI의 선제 메시지",
+      "start": 214,
+      "in": 0,
+      "out": 0.8,
+      "volume": 0.2,
+      "sourceDuration": 0.8
+    },
+    {
+      "id": "sfx-5",
+      "file": "audio/sfx-message.wav",
+      "name": "SFX · AI의 위험한 동의",
+      "start": 220,
+      "in": 0,
+      "out": 0.8,
+      "volume": 0.2,
+      "sourceDuration": 0.8
+    },
+    {
+      "id": "sfx-6",
+      "file": "audio/sfx-phone-close.wav",
+      "name": "SFX · 휴대폰에서 시선을 뗌",
+      "start": 235.6,
+      "in": 0,
+      "out": 0.8,
+      "volume": 0.26,
+      "sourceDuration": 0.8
+    },
+    {
+      "id": "sfx-7",
+      "file": "audio/sfx-tap.wav",
+      "name": "SFX · 다시 AI를 켜려는 순간",
+      "start": 276.2,
+      "in": 0,
+      "out": 0.8,
+      "volume": 0.24,
+      "sourceDuration": 0.8
+    },
+    {
+      "id": "sfx-8",
+      "file": "audio/sfx-phone-close.wav",
+      "name": "SFX · 앱을 닫고 사람에게 향함",
+      "start": 278.6,
+      "in": 0,
+      "out": 0.8,
+      "volume": 0.26,
+      "sourceDuration": 0.8
+    }
+  ]
 }

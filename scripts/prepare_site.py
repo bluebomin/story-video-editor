@@ -8,10 +8,10 @@ subprocess.run(['node',str(root/'scripts/check_project.mjs')],cwd=root,check=Tru
 sites=(root/'.sites').resolve();checkout=sites/'ai-story-team-preview';target=checkout/'dist'
 stamp=datetime.now().strftime('%Y%m%d-%H%M%S-%f')
 stage=sites/f'build-{stamp}';dist=stage/'dist';dist.mkdir(parents=True)
-for name in ['index.html','project.json','editor.json','shared-state.json','현재본.txt']:
+for name in ['index.html','project.json','editor.json','shared-state.json','현재본.txt','AUDIO-SOURCES.md']:
  shutil.copy2(root/name,dist/name)
-for folder in ['player','design','chapters','json','data','releases']:
- shutil.copytree(root/folder,dist/folder,ignore=shutil.ignore_patterns('*.test.mjs','__pycache__'))
+for folder in ['player','design','chapters','json','data','releases','audio']:
+ shutil.copytree(root/folder,dist/folder,ignore=shutil.ignore_patterns('*.test.mjs','__pycache__','audio-sources'))
 for release in (root/'releases').iterdir():
  archive=root/'exports'/(release.name+'.zip')
  if release.is_dir() and archive.is_file():shutil.copy2(archive,dist/'releases'/release.name/archive.name)

@@ -37,9 +37,9 @@ function paint(s,index){
   $('chat').hidden=!conversation;$('caption').hidden=!step.text||s.type==='chat';
   $('caption').className=step.style??'';$('speaker').textContent=step.speaker??'';$('line').textContent=step.text??'';
   $('caption').style.opacity='1';$('line').style.opacity='1';
-  $('evidence-source').hidden=!s.citation;
+  $('evidence-source').hidden=!s.citation?.label;
   $('evidence-source').textContent=s.citation?.label??'';
-  $('evidence-source').href=s.citation?.url??'#';
+  if(s.citation?.url)$('evidence-source').href=s.citation.url;else $('evidence-source').removeAttribute('href');
   if(conversation){
     const rect=s.screen??conversation.screen??{left:37.03,top:6.56,width:25.67,height:86.58};
     for(const key of ['left','top','width','height'])$('chat').style[key]=rect[key]+'%';

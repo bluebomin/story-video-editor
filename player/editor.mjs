@@ -26,7 +26,7 @@ function download(blob,name) {
   a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),60000);
 }
 export async function createEditor(api, {restore=true}={}) {
-  let clips=[], persistOK=true;
+  let clips=structuredClone(api.project.audio??[]), persistOK=true;
   const media=new Map(), blobs=new Map();
   const current=()=>api.current();
   const config=()=>snapshotProject(api.project,clips);
@@ -75,7 +75,15 @@ export async function createEditor(api, {restore=true}={}) {
   }
   async function loadMedia() {
     for(const c of clips) {
-      try {const blob=await database('readonly',s=>s.get(c.file));if(blob)attach(c,blob);}
+      try {
+        let blob=await database('readonly',s=>s.get(c.file));
+        if(!blob&&(api.project.audio??[]).some(defaultClip=>defaultClip.file===c.file)){
+          const response=await fetch(new URL('../'+c.file,import.meta.url));
+          if(!response.ok)throw new Error('음원 파일을 읽지 못했습니다: '+c.name);
+          blob=await response.blob();
+        }
+        if(blob)attach(c,blob);
+      }
       catch {message('음악 자동 복원이 제한됩니다. 저장한 ZIP을 불러와 주세요.');}
     }
   }
@@ -91,6 +99,8 @@ export async function createEditor(api, {restore=true}={}) {
     $('edit-text').disabled=intro;
     $('edit-text').value=chat?(intro?'':s.chat.beats[i-1][1]):step.text??'';
     $('edit-duration').value=step.duration;
+    $('edit-citation-label').value=s.citation?.label??'';
+    $('edit-citation-url').value=s.citation?.url??'';
     $('effect-transition').value=s.effects?.transition??'none';
     $('effect-duration').value=s.effects?.duration??0.6;
     $('effect-motion').value=s.effects?.motion??'none';
@@ -148,6 +158,13 @@ export async function createEditor(api, {restore=true}={}) {
     api.pause();s.effects=effects;api.refresh();api.goto(sceneKey(s),0);persist();message('장면 효과를 적용했습니다. 처음부터 보기로 확인하세요.');
   });
   $('preview-effects').onclick=()=>{api.pause();api.goto(sceneKey(current().scene),0);$('play').click();};
+  $('apply-citation').onclick=guard(()=>{
+    const s=current().scene,label=$('edit-citation-label').value.trim(),url=$('edit-citation-url').value.trim();
+    const citation=label?{label,url}:null;
+    const edit=config();edit.scenes[sceneKey(s)].citation=citation;validateEdit(edit,api.project);
+    api.pause();s.citation=citation;api.refresh();persist();message('현재 장면의 출처를 적용했습니다.');
+  });
+  for(const id of ['edit-citation-label','edit-citation-url'])$(id).oninput=()=>{$('save-state').textContent='출처 적용을 눌러 주세요';};
   $('apply-step').onclick=guard(applyStep);
   for(const id of ['edit-text','edit-speaker','edit-duration','edit-role']) $(id).oninput=()=>{$('save-state').textContent='현재 대사 적용을 눌러 주세요';};
   $('add-step').onclick=guard(()=>{
@@ -227,7 +244,7 @@ export async function createEditor(api, {restore=true}={}) {
   $('export-json').onclick=guard(()=>download(new Blob([JSON.stringify(config(),null,2)],{type:'application/json'}),'story-edit.json'));
   $('export-bundle').onclick=guard(async()=>{
     const entries=[['editor.json',new Blob([JSON.stringify(config(),null,2)],{type:'application/json'})]];
-    for(const c of clips) {
+    for(const c of [...new Map(clips.map(c=>[c.file,c])).values()]) {
       const blob=blobs.get(c.file);if(!blob)throw new Error('음악 파일이 없습니다: '+c.name+'. 같은 파일을 다시 추가해 주세요.');
       entries.push([c.file,blob]);
     }
@@ -258,9 +275,10 @@ export async function createEditor(api, {restore=true}={}) {
     try {
       const backup=localStorage.getItem(STORAGE+'-previous');if(backup)exposeBackup(JSON.parse(backup));
       const saved=localStorage.getItem(STORAGE);
-      if(saved){const edit=await updateDraft(JSON.parse(saved));applyEdit(api.project,edit);clips=edit.audio;await loadMedia();}
+      if(saved){const edit=await updateDraft(JSON.parse(saved));applyEdit(api.project,edit);clips=edit.audio;}
     }catch(e){message('자동 저장 복원 실패: '+e.message+' 기본 대본으로 열었습니다.');}
   }
+  await loadMedia();
   audioList();selection();updateSaveState();
   setupVideoExport(api,{config,blobs});
   return {

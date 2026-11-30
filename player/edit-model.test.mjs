@@ -71,3 +71,16 @@ test('scene order and effects survive save, apply and reject invalid orders atom
   bad.order=edit.order;bad.scenes['a/s'].effects.duration=NaN;
   assert.throws(()=>applyEdit(p,bad),/효과/);
 });
+
+test('citations round-trip, preserve legacy drafts, allow hiding and reject unsafe links atomically',async()=>{
+  const p=project(),s=p.chapters[0].scenes[0];s.citation={label:'원래 출처',url:'https://example.org/old'};
+  const legacy=snapshotProject(p);delete legacy.scenes['a/s'].citation;
+  applyEdit(p,legacy);assert.equal(s.citation.label,'원래 출처');
+  const edit=snapshotProject(p);edit.scenes['a/s'].citation={label:'수정 출처\n둘째 줄',url:'https://example.org/new'};
+  const zip=await packBundle([['editor.json',new Blob([JSON.stringify(edit)])]]);
+  const restored=JSON.parse(await (await unpackBundle(zip)).get('editor.json').text());
+  applyEdit(p,restored);assert.deepEqual(s.citation,edit.scenes['a/s'].citation);
+  const invalid=structuredClone(edit);invalid.scenes['a/s'].citation.url='javascript:alert(1)';
+  assert.throws(()=>applyEdit(p,invalid),/출처 링크/);assert.equal(s.citation.url,'https://example.org/new');
+  edit.scenes['a/s'].citation=null;applyEdit(p,edit);assert.equal(snapshotProject(p).scenes['a/s'].citation,null);
+});

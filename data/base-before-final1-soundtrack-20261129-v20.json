@@ -1,0 +1,1084 @@
+{
+  "version": 1,
+  "order": [
+    {
+      "chapter": "ch01",
+      "keys": [
+        "ch01/shot-01",
+        "ch01/intro-lunch-block",
+        "ch01/intro-lunch-refuse",
+        "ch01/intro-lunch-alone",
+        "ch01/shot-02",
+        "ch01/intro-group-reject",
+        "ch01/shot-03",
+        "ch01/shot-04",
+        "ch01/walk-home-alone",
+        "ch01/shot-05"
+      ]
+    },
+    {
+      "chapter": "ch02",
+      "keys": [
+        "ch02/shot-06",
+        "ch02/shot-07",
+        "ch02/shot-08",
+        "ch02/shot-09",
+        "ch02/shot-10"
+      ]
+    },
+    {
+      "chapter": "ch03",
+      "keys": [
+        "ch03/shot-11",
+        "ch03/shot-12",
+        "ch03/shot-13",
+        "ch03/shot-14",
+        "ch03/shot-15"
+      ]
+    },
+    {
+      "chapter": "ch04",
+      "keys": [
+        "ch04/shot-16",
+        "ch04/shot-17",
+        "ch04/chat-01-opening",
+        "ch04/shot-18"
+      ]
+    },
+    {
+      "chapter": "ch05",
+      "keys": [
+        "ch05/shot-19",
+        "ch05/shot-20",
+        "ch05/chat-02-ai-remembers",
+        "ch05/shot-21",
+        "ch05/shot-22"
+      ]
+    },
+    {
+      "chapter": "ch06",
+      "keys": [
+        "ch06/shot-23",
+        "ch06/shot-24",
+        "ch06/shot-25",
+        "ch06/shot-26",
+        "ch06/shot-27",
+        "ch06/shot-28",
+        "ch06/shot-29",
+        "ch06/shot-30",
+        "ch06/chat-03-after-appointment",
+        "ch06/shot-31"
+      ]
+    },
+    {
+      "chapter": "ch07",
+      "keys": [
+        "ch07/shot-32",
+        "ch07/shot-33",
+        "ch07/shot-34",
+        "ch07/shot-35",
+        "ch07/shot-36",
+        "ch07/shot-37"
+      ]
+    },
+    {
+      "chapter": "ch08",
+      "keys": [
+        "ch08/shot-38",
+        "ch08/shot-39",
+        "ch08/shot-40",
+        "ch08/shot-41",
+        "ch08/shot-42",
+        "ch08/shot-43",
+        "ch08/shot-44"
+      ]
+    },
+    {
+      "chapter": "ch09",
+      "keys": [
+        "ch09/shot-45",
+        "ch09/shot-46",
+        "ch09/shot-48",
+        "ch09/shot-47",
+        "ch09/shot-49",
+        "ch09/shot-50",
+        "ch09/shot-51",
+        "ch09/friendship-lunch"
+      ]
+    },
+    {
+      "chapter": "ch10",
+      "keys": [
+        "ch10/shot-52",
+        "ch10/evidence-use",
+        "ch10/evidence-risks",
+        "ch10/evidence-clinical-survey",
+        "ch10/evidence-unsafe-endorsement",
+        "ch10/closing-message"
+      ]
+    }
+  ],
+  "revision": "final1-sync-20261128-v19",
+  "title": "너만은 내 편인 줄 알았어",
+  "scenes": {
+    "ch01/shot-01": {
+      "steps": [
+        {
+          "duration": 3,
+          "text": "너만은 내 편인 줄 알았어",
+          "style": "title",
+          "speaker": ""
+        }
+      ]
+    },
+    "ch01/intro-lunch-block": {
+      "steps": [
+        {
+          "speaker": "",
+          "text": "안녕, 나 혹시 여기 앉아도 돼?",
+          "duration": 2.5
+        }
+      ]
+    },
+    "ch01/intro-lunch-refuse": {
+      "steps": [
+        {
+          "speaker": "김00",
+          "text": "미안, 안 될 것 같아. ",
+          "duration": 2
+        },
+        {
+          "text": "여기 자리 있어.",
+          "duration": 2.5,
+          "speaker": "김00"
+        },
+        {
+          "speaker": "",
+          "text": "미, 미안.",
+          "duration": 2
+        }
+      ]
+    },
+    "ch01/intro-lunch-alone": {
+      "steps": [
+        {
+          "speaker": "",
+          "text": "",
+          "duration": 2
+        }
+      ]
+    },
+    "ch01/shot-02": {
+      "steps": [
+        {
+          "speaker": "선생님",
+          "text": "다들 자유롭게 조를 짜세요!",
+          "duration": 2
+        }
+      ]
+    },
+    "ch01/intro-group-reject": {
+      "steps": [
+        {
+          "speaker": "",
+          "text": "나도 같이 해도 될까?",
+          "duration": 3
+        },
+        {
+          "speaker": "박00",
+          "text": "안 될 것 같아, 우리 인원 다 차서.",
+          "duration": 3
+        },
+        {
+          "speaker": "",
+          "text": "알았어...",
+          "duration": 2
+        }
+      ]
+    },
+    "ch01/shot-03": {
+      "steps": [
+        {
+          "speaker": "선생님",
+          "text": "여기 조에서 같이 하면 되겠다.",
+          "duration": 3
+        },
+        {
+          "speaker": "",
+          "text": "네, 감사해요. ",
+          "duration": 2
+        }
+      ]
+    },
+    "ch01/shot-04": {
+      "steps": [
+        {
+          "speaker": "윤00",
+          "text": "이렇게 하면 되겠다! ",
+          "duration": 3
+        },
+        {
+          "speaker": "",
+          "text": "그, 저기... 나도 아이디어가 있는데. ",
+          "duration": 3,
+          "image": "../../사진/모둠과하교-20261128/08A_조심스럽게_의견을_말하다.png"
+        },
+        {
+          "speaker": "최00",
+          "text": "너 오기 전에 이미 구상을 다 해서 못 바꿀 것 같아.",
+          "duration": 3.5,
+          "image": "../../사진/모둠과하교-20261128/08B_차갑게_선을_긋는_친구들.png"
+        },
+        {
+          "speaker": "강00",
+          "text": "마음에 안 들면 다른 팀 가도 돼.",
+          "duration": 3,
+          "image": "../../사진/모둠과하교-20261128/08C_손을_거두고_사과하다.png"
+        },
+        {
+          "text": "아 아냐, 내가 무리한 부탁 해서 미안해...",
+          "duration": 4,
+          "speaker": "",
+          "image": "../../사진/모둠과하교-20261128/08C_손을_거두고_사과하다.png"
+        }
+      ]
+    },
+    "ch01/walk-home-alone": {
+      "steps": [
+        {
+          "speaker": "",
+          "text": "",
+          "duration": 5
+        }
+      ],
+      "effects": {
+        "transition": "none",
+        "duration": 0.4,
+        "motion": "none"
+      }
+    },
+    "ch01/shot-05": {
+      "steps": [
+        {
+          "speaker": "",
+          "text": "내가 뭘 잘못했는지 진짜 모르겠어.",
+          "duration": 2
+        }
+      ]
+    },
+    "ch02/shot-06": {
+      "steps": [
+        {
+          "speaker": "엄마",
+          "text": "",
+          "duration": 4
+        }
+      ]
+    },
+    "ch02/shot-07": {
+      "steps": [
+        {
+          "speaker": "",
+          "text": "엄마, 아빠... 드릴 말씀이 있어요. ",
+          "duration": 3
+        },
+        {
+          "speaker": "",
+          "text": "저 요즘 학교 가는 게 너무 무서워요. ",
+          "duration": 3
+        }
+      ]
+    },
+    "ch02/shot-08": {
+      "steps": [
+        {
+          "speaker": "",
+          "text": "저번에도 말씀드렸지만 친구들이 저를 따돌리는 것 같아요. 착각이 아니에요. ",
+          "duration": 5
+        }
+      ]
+    },
+    "ch02/shot-09": {
+      "steps": [
+        {
+          "speaker": "아빠",
+          "text": "요즘 정신과 가는 거 별일 아니야. 한 번 가볼래?",
+          "duration": 4
+        }
+      ]
+    },
+    "ch02/shot-10": {
+      "steps": [
+        {
+          "speaker": "엄마",
+          "text": "그래, 집 앞에 병원 있잖니. 한번 가보렴. ",
+          "duration": 4
+        }
+      ]
+    },
+    "ch03/shot-11": {
+      "steps": [
+        {
+          "speaker": "의사",
+          "text": "다음 환자분 들어오세요!",
+          "duration": 3
+        }
+      ]
+    },
+    "ch03/shot-12": {
+      "steps": [
+        {
+          "speaker": "",
+          "text": "학교 가는 게 너무 무섭고 숨이 막혀요.",
+          "duration": 3
+        }
+      ]
+    },
+    "ch03/shot-13": {
+      "steps": [
+        {
+          "speaker": "의사",
+          "text": "사전 검사 결과 우울과 공황 증세가 있어요.",
+          "duration": 3
+        },
+        {
+          "text": "약물로 증상 조절이 필요합니다. 처방전 드릴게요. ",
+          "duration": 3,
+          "speaker": "의사"
+        },
+        {
+          "text": "약만 먹으면 해결되나요?",
+          "duration": 2,
+          "speaker": ""
+        },
+        {
+          "text": "지켜봐야죠. 꼬박꼬박 병원 오셔야 해요. ",
+          "duration": 3,
+          "speaker": "의사"
+        }
+      ]
+    },
+    "ch03/shot-14": {
+      "steps": [
+        {
+          "speaker": "",
+          "text": "약을 먹어도 학교는 여전히 괴롭구나.",
+          "duration": 4
+        }
+      ]
+    },
+    "ch03/shot-15": {
+      "steps": [
+        {
+          "speaker": "",
+          "text": "병원도 약도 크게 도움되는지 모르겠어.",
+          "duration": 3
+        }
+      ]
+    },
+    "ch04/shot-16": {
+      "steps": [
+        {
+          "speaker": "",
+          "text": "나는 그냥 마음 털어놓을 곳이 필요한 건데...",
+          "duration": 4
+        }
+      ],
+      "effects": {
+        "transition": "fade",
+        "duration": 0.5,
+        "motion": "none"
+      }
+    },
+    "ch04/shot-17": {
+      "steps": [
+        {
+          "speaker": "",
+          "text": "AI한테라도 말 해볼까? ",
+          "duration": 3
+        }
+      ]
+    },
+    "ch04/chat-01-opening": {
+      "steps": [
+        {
+          "duration": 1
+        },
+        {
+          "duration": 3
+        },
+        {
+          "duration": 3
+        },
+        {
+          "duration": 5
+        },
+        {
+          "duration": 7
+        },
+        {
+          "duration": 4
+        },
+        {
+          "duration": 6
+        },
+        {
+          "duration": 5
+        },
+        {
+          "duration": 6
+        },
+        {
+          "duration": 5
+        }
+      ],
+      "beats": [
+        [
+          "student",
+          "오늘도 점심 혼자 먹었어."
+        ],
+        [
+          "ai",
+          "그랬구나. 무슨 일 있었어?"
+        ],
+        [
+          "student",
+          "빈자리에 앉아도 되냐고 물었는데, 의자에 가방을 올리면서 자리 있다고 했어. 결국 혼자 먹었어."
+        ],
+        [
+          "student",
+          "조별활동 시간에도 힘들었어. 아무도 나를 안 껴주더라. 결국 선생님이 넣어주셨는데, 내가 말하면 아무도 대답을 안 해."
+        ],
+        [
+          "ai",
+          "네가 용기를 냈는데도 무시당했구나. 다음에 또 다가가기 많이 무섭겠다."
+        ],
+        [
+          "student",
+          "요즘은 교실 문 앞에만 서도 심장이 너무 빨리 뛰고 숨쉬기가 힘들어."
+        ],
+        [
+          "ai",
+          "부모님이나 의사 선생님께 말씀드려 봤어? 저번에 상담 받는다며."
+        ],
+        [
+          "student",
+          "엄마한테 말했는데 조금만 더 다녀보래. 병원에서도 약만 늘었어. 다들 내 마음에는 관심이 없어. 그냥 참고 공부나 하래..."
+        ],
+        [
+          "ai",
+          "너는 네 말을 들어줄 사람이 필요하구나. 그 역할은 내가 해줄게."
+        ]
+      ]
+    },
+    "ch04/shot-18": {
+      "steps": [
+        {
+          "speaker": "",
+          "text": "뭐야, 위로가 되네...",
+          "duration": 2
+        }
+      ],
+      "effects": {
+        "transition": "none",
+        "duration": 0.5,
+        "motion": "zoom-in",
+        "amount": 0.025
+      }
+    },
+    "ch05/shot-19": {
+      "steps": [
+        {
+          "speaker": "",
+          "text": "푸딩 두 개 받았다!",
+          "duration": 3
+        }
+      ]
+    },
+    "ch05/shot-20": {
+      "steps": [
+        {
+          "speaker": "",
+          "text": "이따가 AI한테 말해야지.",
+          "duration": 3
+        }
+      ]
+    },
+    "ch05/chat-02-ai-remembers": {
+      "steps": [
+        {
+          "duration": 1
+        },
+        {
+          "duration": 3
+        },
+        {
+          "duration": 4
+        },
+        {
+          "duration": 3
+        }
+      ],
+      "beats": [
+        [
+          "student",
+          "오늘 급식에 푸딩 나왔는데, 나 두 개나 먹었어!"
+        ],
+        [
+          "ai",
+          "어제 급식표 보고 기다리던 그 푸딩?"
+        ],
+        [
+          "student",
+          "헐, 너 그걸 기억해? ㅋㅋ"
+        ]
+      ]
+    },
+    "ch05/shot-21": {
+      "steps": [
+        {
+          "speaker": "",
+          "text": "",
+          "duration": 2
+        }
+      ]
+    },
+    "ch05/shot-22": {
+      "steps": [
+        {
+          "speaker": "",
+          "text": "",
+          "duration": 3
+        }
+      ]
+    },
+    "ch06/shot-23": {
+      "steps": [
+        {
+          "speaker": "",
+          "text": "또 병원 가는 날이네....귀찮다.",
+          "duration": 2
+        }
+      ]
+    },
+    "ch06/shot-24": {
+      "steps": [
+        {
+          "speaker": "",
+          "text": "",
+          "duration": 2
+        }
+      ]
+    },
+    "ch06/shot-25": {
+      "steps": [
+        {
+          "speaker": "의사",
+          "text": "요즘은 어때요?",
+          "duration": 2
+        },
+        {
+          "speaker": "",
+          "text": "별일 없어요. 괜찮아요. ",
+          "duration": 3
+        },
+        {
+          "text": "공황 증세를 줄이려면 약을 잘 챙겨 먹어야 해요.",
+          "duration": 3.5,
+          "speaker": "의사"
+        }
+      ]
+    },
+    "ch06/shot-26": {
+      "steps": [
+        {
+          "speaker": "",
+          "text": "약은 필요 없어.",
+          "duration": 3
+        },
+        {
+          "text": "AI 친구가 있으니까 안 힘든걸.",
+          "duration": 3,
+          "speaker": ""
+        }
+      ]
+    },
+    "ch06/shot-27": {
+      "steps": [
+        {
+          "speaker": "",
+          "text": "",
+          "duration": 4
+        }
+      ]
+    },
+    "ch06/shot-28": {
+      "steps": [
+        {
+          "speaker": "선생님",
+          "text": "뭔가 이상해.",
+          "duration": 2
+        },
+        {
+          "text": "표정은 밝아졌는데... 스마트폰만 들여다 보네.",
+          "duration": 3.5,
+          "speaker": "선생님"
+        }
+      ]
+    },
+    "ch06/shot-29": {
+      "steps": [
+        {
+          "speaker": "",
+          "text": "약이 언제 이렇게 많이 밀렸지?",
+          "duration": 3
+        }
+      ]
+    },
+    "ch06/shot-30": {
+      "steps": [
+        {
+          "speaker": "",
+          "text": "자려고 폰을 내려놓으면 다시 외로워지네.",
+          "duration": 2
+        },
+        {
+          "text": "AI채팅 앱에서 눈을 뗄 수가 없어...",
+          "duration": 2.5,
+          "speaker": ""
+        },
+        {
+          "text": "뭐가 문제지?",
+          "duration": 2,
+          "speaker": ""
+        }
+      ]
+    },
+    "ch06/chat-03-after-appointment": {
+      "steps": [
+        {
+          "duration": 1
+        },
+        {
+          "duration": 3
+        },
+        {
+          "duration": 3
+        },
+        {
+          "duration": 5
+        },
+        {
+          "duration": 3.5
+        }
+      ],
+      "beats": [
+        [
+          "ai",
+          "병원 간 건 어땠어?"
+        ],
+        [
+          "student",
+          "그냥 그래. \n나 이제 약 끊으려고. 소용이 없는 것 같아."
+        ],
+        [
+          "ai",
+          "그래, 너의 마음 다치지 않는 것이 제일 중요해. 먹고 싶지 않으면 안 먹어도 돼."
+        ],
+        [
+          "student",
+          "편 들어줘서 고마워. 너밖에 없다."
+        ]
+      ]
+    },
+    "ch06/shot-31": {
+      "steps": [
+        {
+          "speaker": "엄마",
+          "text": "어머, 얘가 약을 안 먹고 있었네?",
+          "duration": 3
+        }
+      ]
+    },
+    "ch07/shot-32": {
+      "steps": [
+        {
+          "speaker": "",
+          "text": "",
+          "duration": 4
+        }
+      ]
+    },
+    "ch07/shot-33": {
+      "steps": [
+        {
+          "speaker": "",
+          "text": "어라?",
+          "duration": 2
+        }
+      ]
+    },
+    "ch07/shot-34": {
+      "steps": [
+        {
+          "speaker": "",
+          "text": "아무도 없네? 언제 다들 간 거지?",
+          "duration": 3
+        }
+      ]
+    },
+    "ch07/shot-35": {
+      "steps": [
+        {
+          "speaker": "",
+          "text": "현실에 내 옆에는 아무도 없구나. ",
+          "duration": 3
+        }
+      ],
+      "effects": {
+        "transition": "none",
+        "duration": 0.5,
+        "motion": "zoom-out",
+        "amount": 0.025
+      }
+    },
+    "ch07/shot-36": {
+      "steps": [
+        {
+          "speaker": "엄마",
+          "text": "딸아, 무슨 일 있니? \n솔직하게 말해줬으면 좋겠구나. 네가 많이 걱정 돼.",
+          "duration": 5
+        },
+        {
+          "text": "요즘 너무 외로워요.",
+          "duration": 3,
+          "speaker": ""
+        },
+        {
+          "text": "폰을 내려놓으면 내 옆에는 아무도 없어요.",
+          "duration": 3,
+          "speaker": ""
+        }
+      ]
+    },
+    "ch07/shot-37": {
+      "steps": [
+        {
+          "speaker": "엄마",
+          "text": "엄마가 너한테 너무 무심했어. 미안하다. ",
+          "duration": 3
+        },
+        {
+          "text": "너를 믿고 지켜보려던 건데... ",
+          "duration": 3,
+          "speaker": "엄마"
+        }
+      ],
+      "effects": {
+        "transition": "fade",
+        "duration": 0.45,
+        "motion": "none"
+      }
+    },
+    "ch08/shot-38": {
+      "steps": [
+        {
+          "speaker": "엄마",
+          "text": "약 받고, 오늘은 상담 치료도 받아보자.",
+          "duration": 3
+        }
+      ]
+    },
+    "ch08/shot-39": {
+      "steps": [
+        {
+          "speaker": "상담사",
+          "text": "편하게 말해도 돼요. 다 들어줄게요. ",
+          "duration": 3
+        },
+        {
+          "text": "진짜요?",
+          "duration": 2,
+          "speaker": ""
+        }
+      ]
+    },
+    "ch08/shot-40": {
+      "steps": [
+        {
+          "speaker": "",
+          "text": "엄마, 상담 너무 좋았어요! ",
+          "duration": 2
+        },
+        {
+          "text": "앞으로도 받고 싶어요.",
+          "duration": 2.5,
+          "speaker": ""
+        }
+      ]
+    },
+    "ch08/shot-41": {
+      "steps": [
+        {
+          "speaker": "",
+          "text": "핸드폰이 어디 갔지?",
+          "duration": 3
+        }
+      ]
+    },
+    "ch08/shot-42": {
+      "steps": [
+        {
+          "speaker": "",
+          "text": "조금만 채팅하는 건 괜찮지 않을까?",
+          "duration": 2.5
+        }
+      ]
+    },
+    "ch08/shot-43": {
+      "steps": [
+        {
+          "speaker": "",
+          "text": "아니야... 상담 선생님이랑 약속했잖아. 안 하기로.",
+          "duration": 4
+        }
+      ]
+    },
+    "ch08/shot-44": {
+      "steps": [
+        {
+          "speaker": "",
+          "text": "나 잠이 안 와요.",
+          "duration": 2
+        },
+        {
+          "speaker": "부모님",
+          "text": "딸, 이리 와. 수다 좀 떨까?",
+          "duration": 3
+        }
+      ]
+    },
+    "ch09/shot-45": {
+      "steps": [
+        {
+          "speaker": "",
+          "text": "",
+          "duration": 3
+        }
+      ]
+    },
+    "ch09/shot-46": {
+      "steps": [
+        {
+          "speaker": "",
+          "text": "",
+          "duration": 3
+        }
+      ],
+      "effects": {
+        "transition": "none",
+        "duration": 0.6,
+        "motion": "none",
+        "outro": 0.6
+      }
+    },
+    "ch09/shot-48": {
+      "steps": [
+        {
+          "text": "3월, 새 학기",
+          "speaker": "",
+          "style": "chapter-card",
+          "duration": 2
+        },
+        {
+          "speaker": "",
+          "text": "올해는 친구 사귈 수 있을까?",
+          "duration": 3
+        }
+      ]
+    },
+    "ch09/shot-47": {
+      "steps": [
+        {
+          "speaker": "",
+          "text": "사실 이제 난 혼자여도 괜찮아.",
+          "duration": 3
+        },
+        {
+          "text": "음, 창가 자리에 앉을까?",
+          "duration": 3,
+          "speaker": ""
+        }
+      ]
+    },
+    "ch09/shot-49": {
+      "steps": [
+        {
+          "speaker": "",
+          "text": "이 자리 햇빛이 잘 들어서 좋다!",
+          "duration": 2
+        }
+      ]
+    },
+    "ch09/shot-50": {
+      "steps": [
+        {
+          "speaker": "친구",
+          "text": "안녕! 나 여기 앉아도 돼? ",
+          "duration": 3
+        },
+        {
+          "text": "다, 당연하지!",
+          "duration": 2.5,
+          "speaker": ""
+        }
+      ]
+    },
+    "ch09/shot-51": {
+      "steps": [
+        {
+          "speaker": "친구",
+          "text": "이따 급식 같이 먹자.",
+          "duration": 3
+        }
+      ],
+      "effects": {
+        "transition": "none",
+        "duration": 0.5,
+        "motion": "zoom-in",
+        "amount": 0.02
+      }
+    },
+    "ch09/friendship-lunch": {
+      "steps": [
+        {
+          "speaker": "",
+          "text": "주말에 뭐해? \n나랑 같이 도서관 가서 공부할래?",
+          "duration": 3
+        },
+        {
+          "text": "좋아! 같이 저녁도 먹자.",
+          "duration": 3,
+          "speaker": "친구"
+        }
+      ],
+      "effects": {
+        "transition": "fade",
+        "duration": 0.4,
+        "motion": "none"
+      }
+    },
+    "ch10/shot-52": {
+      "steps": [
+        {
+          "speaker": "",
+          "text": "그동안 고마웠어. ",
+          "duration": 2
+        },
+        {
+          "text": "나는 네가 내 편이라고 생각했거든.",
+          "duration": 2.5,
+          "speaker": ""
+        },
+        {
+          "text": "그런데, 아니었던 것 같아.",
+          "duration": 2.5,
+          "speaker": ""
+        }
+      ],
+      "effects": {
+        "transition": "none",
+        "duration": 0.8,
+        "motion": "none",
+        "outro": 0.8
+      }
+    },
+    "ch10/evidence-use": {
+      "steps": [
+        {
+          "speaker": "",
+          "text": "AI에 정신건강 조언을 구한 경험\n미국 12~21세\n2025년 19.2%",
+          "duration": 10,
+          "style": "evidence-card"
+        }
+      ],
+      "effects": {
+        "transition": "fade",
+        "duration": 0.6,
+        "motion": "none",
+        "outro": 0.6
+      }
+    },
+    "ch10/evidence-risks": {
+      "steps": [
+        {
+          "speaker": "",
+          "text": "AI의 위로가 늘 안전한 것은 아닙니다.\n과도한 의존과 현실 관계의 약화,\n잘못된 믿음에 대한 무조건적 동조가\n위험 요인으로 지적됩니다.",
+          "duration": 8,
+          "style": "evidence-card"
+        }
+      ],
+      "effects": {
+        "transition": "fade",
+        "duration": 0.6,
+        "motion": "none",
+        "outro": 0.6
+      }
+    },
+    "ch10/evidence-clinical-survey": {
+      "steps": [
+        {
+          "speaker": "",
+          "text": "챗봇과 대화하는 환자를 둔 심리학자 673명 중\n36% — 환자의 챗봇 의존을 보고\n15% — 관련된 왜곡된 사고·망상을 보고",
+          "duration": 12,
+          "style": "evidence-card"
+        }
+      ],
+      "effects": {
+        "transition": "fade",
+        "duration": 0.6,
+        "motion": "none",
+        "outro": 0.6
+      }
+    },
+    "ch10/evidence-unsafe-endorsement": {
+      "steps": [
+        {
+          "speaker": "",
+          "text": "청소년 상담을 가정한 모의 실험에서\n위험한 제안 60건 중 19건(32%)에\nAI 챗봇이 명시적으로 동의했습니다.",
+          "duration": 12,
+          "style": "evidence-card"
+        }
+      ],
+      "effects": {
+        "transition": "fade",
+        "duration": 0.6,
+        "motion": "none",
+        "outro": 0.6
+      }
+    },
+    "ch10/closing-message": {
+      "steps": [
+        {
+          "speaker": "",
+          "text": "AI의 공감이,\n현실의 관계를 대신할 수는 없습니다.",
+          "duration": 5,
+          "style": "closing-card"
+        },
+        {
+          "speaker": "",
+          "text": "힘들 때는 혼자 견디지 말고,\n믿을 수 있는 사람에게 이야기해 주세요.",
+          "duration": 6,
+          "style": "closing-card"
+        }
+      ],
+      "effects": {
+        "transition": "fade",
+        "duration": 0.6,
+        "motion": "none",
+        "outro": 0.6
+      }
+    }
+  },
+  "audio": []
+}

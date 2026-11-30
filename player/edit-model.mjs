@@ -8,9 +8,9 @@ export function timeline(scenes) {
     return frame;
   }));
 }
-export function snapshotProject(project, audio = []) {
+export function snapshotProject(project, audio = project.audio ?? []) {
   return {version:1, order:project.chapters.map(c=>({chapter:c.id??c.scenes[0]?.chapter,keys:c.scenes.map(sceneKey)})), revision:project.revision??null, title:project.title, scenes:Object.fromEntries(allScenes(project).map(s => [
-    sceneKey(s), {steps:structuredClone(s.steps), ...(s.effects?{effects:structuredClone(s.effects)}:{}), ...(s.type === 'chat' ? {beats:structuredClone(s.chat.beats)} : {})}
+    sceneKey(s), {steps:structuredClone(s.steps), ...(Object.hasOwn(s,'citation')?{citation:structuredClone(s.citation)}:{}), ...(s.effects?{effects:structuredClone(s.effects)}:{}), ...(s.type === 'chat' ? {beats:structuredClone(s.chat.beats)} : {})}
   ])), audio:structuredClone(audio)};
 }
 // Merge at field level: reviewed timings/effects must not erase personal captions.
@@ -62,7 +62,8 @@ export function migrateEdit(edit, project, previous) {
     const closing=new Set(allScenes(project).filter(s=>s.steps.some(step=>step.style==='closing-card')).map(sceneKey));
     return {...c,keys:[...keys.filter(k=>!closing.has(k)),...keys.filter(k=>closing.has(k))]};
   }):undefined;
-  const migrated={...edit,revision:project.revision??null,scenes,...(order?{order}:{})};
+  const audio=JSON.stringify(edit.audio)===JSON.stringify(previous?.audio)?current.audio:edit.audio;
+  const migrated={...edit,audio,revision:project.revision??null,scenes,...(order?{order}:{})};
   validateEdit(migrated,project);
   return {edit:migrated,conflicts};
 }
@@ -78,6 +79,14 @@ export function validateEdit(edit, project) {
       if (s.text !== undefined && typeof s.text !== 'string') throw new Error('자막은 문자열이어야 합니다.');
       if (s.speaker !== undefined && typeof s.speaker !== 'string') throw new Error('화자는 문자열이어야 합니다.');
       if(s.image!==undefined&&(typeof s.image!=='string'||!s.image.trim()))throw new Error('대사별 사진 경로를 확인해 주세요.');
+    }
+    if(value.citation!==undefined && value.citation!==null) {
+      const c=value.citation;
+      if(typeof c!=='object'||Array.isArray(c)||typeof c.label!=='string'||typeof c.url!=='string')throw new Error('출처 문구와 링크 형식을 확인해 주세요.');
+      if(c.url){
+        let url;try{url=new URL(c.url);}catch{throw new Error('출처 링크는 http:// 또는 https:// 주소로 입력해 주세요.');}
+        if(!['http:','https:'].includes(url.protocol))throw new Error('출처 링크는 http:// 또는 https:// 주소로 입력해 주세요.');
+      }
     }
     if(value.effects!==undefined) {
       const e=value.effects;
@@ -116,6 +125,7 @@ export function applyEdit(project, edit) {
     const value = edit.scenes[sceneKey(s)];
     if (!value) continue;
     s.steps = structuredClone(value.steps);
+    if(Object.hasOwn(value,'citation'))s.citation=structuredClone(value.citation);
     if(value.effects)s.effects=structuredClone(value.effects);else delete s.effects;
     if (s.type === 'chat') s.chat.beats = structuredClone(value.beats);
   }

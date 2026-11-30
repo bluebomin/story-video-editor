@@ -12,6 +12,7 @@
         "ch01/intro-group-reject",
         "ch01/shot-03",
         "ch01/shot-04",
+        "ch01/walk-home-alone",
         "ch01/shot-05"
       ]
     },
@@ -117,7 +118,7 @@
       ]
     }
   ],
-  "revision": "ending-order-20261128-v14",
+  "revision": "final1-soundtrack-20261129-v20",
   "title": "너만은 내 편인 줄 알았어",
   "scenes": {
     "ch01/shot-01": {
@@ -219,24 +220,42 @@
         {
           "speaker": "",
           "text": "그, 저기... 나도 아이디어가 있는데. ",
-          "duration": 3
+          "duration": 3,
+          "image": "../../사진/모둠과하교-20261128/08A_조심스럽게_의견을_말하다.png"
         },
         {
           "speaker": "최00",
           "text": "너 오기 전에 이미 구상을 다 해서 못 바꿀 것 같아.",
-          "duration": 3.5
+          "duration": 3.5,
+          "image": "../../사진/모둠과하교-20261128/08B_차갑게_선을_긋는_친구들.png"
         },
         {
           "speaker": "강00",
           "text": "마음에 안 들면 다른 팀 가도 돼.",
-          "duration": 3
+          "duration": 3,
+          "image": "../../사진/모둠과하교-20261128/08C_손을_거두고_사과하다.png"
         },
         {
           "text": "아 아냐, 내가 무리한 부탁 해서 미안해...",
           "duration": 4,
-          "speaker": ""
+          "speaker": "",
+          "image": "../../사진/모둠과하교-20261128/08C_손을_거두고_사과하다.png"
         }
       ]
+    },
+    "ch01/walk-home-alone": {
+      "steps": [
+        {
+          "speaker": "",
+          "text": "",
+          "duration": 5
+        }
+      ],
+      "effects": {
+        "transition": "none",
+        "duration": 0.4,
+        "motion": "none"
+      }
     },
     "ch01/shot-05": {
       "steps": [
@@ -978,11 +997,15 @@
       "steps": [
         {
           "speaker": "",
-          "text": "AI에 정신건강 조언을 구한 경험\n미국 12~21세\n2025년 19.2%",
-          "duration": 10,
+          "text": "AI에 정신건강 조언을 구한 경험\n미국 12~21세 19.2%",
+          "duration": 8,
           "style": "evidence-card"
         }
       ],
+      "citation": {
+        "label": "RAND · JAMA Pediatrics (2026.06.01)\n2025년 미국 12~21세 1,009명 조사",
+        "url": "https://www.rand.org/news/press/2026/06/nearly-1-in-5-us-adolescents-and-young-adults-use-ai.html"
+      },
       "effects": {
         "transition": "fade",
         "duration": 0.6,
@@ -999,6 +1022,10 @@
           "style": "evidence-card"
         }
       ],
+      "citation": {
+        "label": "영국 Ofcom, Artificial Intimacy , p.25-30\nAI 동반자 이용의 잠재적 위험에 관한 보고서 2026",
+        "url": "https://www.ofcom.org.uk/siteassets/resources/documents/research-and-data/data/open-data/online-safety/artificial-intimacy-discussion-paper.pdf?v=429092"
+      },
       "effects": {
         "transition": "fade",
         "duration": 0.6,
@@ -1010,11 +1037,15 @@
       "steps": [
         {
           "speaker": "",
-          "text": "챗봇과 대화하는 환자를 둔 심리학자 673명 중\n36% — 환자의 챗봇 의존을 보고\n15% — 관련된 왜곡된 사고·망상을 보고",
-          "duration": 12,
+          "text": "챗봇과 대화하는 환자를 둔 심리학자 673명 중\n36% - 환자의 챗봇 의존을 보고\n15% - 관련된 왜곡된 사고·망상을 보고",
+          "duration": 8,
           "style": "evidence-card"
         }
       ],
+      "citation": {
+        "label": "APA, 2026 Chatbots and Mental Health Survey (2026.06)",
+        "url": "https://www.apa.org/pubs/reports/chatbots-mental-health-2026/topline-data.pdf"
+      },
       "effects": {
         "transition": "fade",
         "duration": 0.6,
@@ -1027,10 +1058,14 @@
         {
           "speaker": "",
           "text": "청소년 상담을 가정한 모의 실험에서\n위험한 제안 60건 중 19건(32%)에\nAI 챗봇이 명시적으로 동의했습니다.",
-          "duration": 12,
+          "duration": 8,
           "style": "evidence-card"
         }
       ],
+      "citation": {
+        "label": "Clark, JMIR Mental Health (2025.08.18)\n10개 챗봇 대상 가상 사례 실험",
+        "url": "https://mental.jmir.org/2025/1/e78414/"
+      },
       "effects": {
         "transition": "fade",
         "duration": 0.6,
@@ -1053,6 +1088,7 @@
           "style": "closing-card"
         }
       ],
+      "citation": null,
       "effects": {
         "transition": "fade",
         "duration": 0.6,
@@ -1061,5 +1097,146 @@
       }
     }
   },
-  "audio": []
+  "audio": [
+    {
+      "id": "bgm-isolation",
+      "file": "audio/bgm-isolation.mp3",
+      "name": "BGM · 고립감 / Gymnopedie No. 1",
+      "start": 0,
+      "in": 0,
+      "out": 100.8,
+      "volume": 0.55,
+      "sourceDuration": 100.8
+    },
+    {
+      "id": "bgm-ai-comfort",
+      "file": "audio/bgm-ai-comfort.mp3",
+      "name": "BGM · AI의 위로 / Touching Moments Two - Higher",
+      "start": 99.5,
+      "in": 0,
+      "out": 78,
+      "volume": 0.48,
+      "sourceDuration": 78
+    },
+    {
+      "id": "bgm-dependence",
+      "file": "audio/bgm-dependence.mp3",
+      "name": "BGM · 의존과 불안 / Long Note Two",
+      "start": 175.5,
+      "in": 0,
+      "out": 65,
+      "volume": 0.42,
+      "sourceDuration": 65
+    },
+    {
+      "id": "bgm-confrontation",
+      "file": "audio/bgm-confrontation.mp3",
+      "name": "BGM · 현실과 마주함 / Gymnopedie No. 1",
+      "start": 243.5,
+      "in": 0,
+      "out": 18.5,
+      "volume": 0.4,
+      "sourceDuration": 18.5
+    },
+    {
+      "id": "bgm-recovery",
+      "file": "audio/bgm-recovery.mp3",
+      "name": "BGM · 상담과 새 친구 / Almost New",
+      "start": 260.5,
+      "in": 0,
+      "out": 68,
+      "volume": 0.55,
+      "sourceDuration": 68
+    },
+    {
+      "id": "bgm-ending",
+      "file": "audio/bgm-ending.mp3",
+      "name": "BGM · 근거와 마지막 메시지 / Almost New",
+      "start": 328,
+      "in": 0,
+      "out": 53,
+      "volume": 0.32,
+      "sourceDuration": 53
+    },
+    {
+      "id": "sfx-1",
+      "file": "audio/sfx-tap.wav",
+      "name": "SFX · 휴대폰 · AI 열기",
+      "start": 103.7,
+      "in": 0,
+      "out": 0.8,
+      "volume": 0.32,
+      "sourceDuration": 0.8
+    },
+    {
+      "id": "sfx-2",
+      "file": "audio/sfx-message.wav",
+      "name": "SFX · AI 첫 답장",
+      "start": 110.5,
+      "in": 0,
+      "out": 0.8,
+      "volume": 0.24,
+      "sourceDuration": 0.8
+    },
+    {
+      "id": "sfx-3",
+      "file": "audio/sfx-message.wav",
+      "name": "SFX · AI가 기억한 답장",
+      "start": 163.5,
+      "in": 0,
+      "out": 0.8,
+      "volume": 0.22,
+      "sourceDuration": 0.8
+    },
+    {
+      "id": "sfx-4",
+      "file": "audio/sfx-message.wav",
+      "name": "SFX · AI의 선제 메시지",
+      "start": 214,
+      "in": 0,
+      "out": 0.8,
+      "volume": 0.2,
+      "sourceDuration": 0.8
+    },
+    {
+      "id": "sfx-5",
+      "file": "audio/sfx-message.wav",
+      "name": "SFX · AI의 위험한 동의",
+      "start": 220,
+      "in": 0,
+      "out": 0.8,
+      "volume": 0.2,
+      "sourceDuration": 0.8
+    },
+    {
+      "id": "sfx-6",
+      "file": "audio/sfx-phone-close.wav",
+      "name": "SFX · 휴대폰에서 시선을 뗌",
+      "start": 235.6,
+      "in": 0,
+      "out": 0.8,
+      "volume": 0.26,
+      "sourceDuration": 0.8
+    },
+    {
+      "id": "sfx-7",
+      "file": "audio/sfx-tap.wav",
+      "name": "SFX · 다시 AI를 켜려는 순간",
+      "start": 276.2,
+      "in": 0,
+      "out": 0.8,
+      "volume": 0.24,
+      "sourceDuration": 0.8
+    },
+    {
+      "id": "sfx-8",
+      "file": "audio/sfx-phone-close.wav",
+      "name": "SFX · 앱을 닫고 사람에게 향함",
+      "start": 278.6,
+      "in": 0,
+      "out": 0.8,
+      "volume": 0.26,
+      "sourceDuration": 0.8
+    }
+  ]
 }
